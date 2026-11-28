@@ -2115,3 +2115,73 @@ Same-day weekly-slot cap, macro deferral rule, partial profit-lock at +10%, 20% 
 | — | W1, S3-V1, S3-V2 | | ⚪ | No action |
 
 *Recommendations only. This routine did not edit `memory/strategy.md` or any live routine file.*
+
+---
+
+## 2026-11-28 — Weekly Strategy Review
+
+*Source: `memory/lessons.md` through the week of 2026-11-23 (one new entry since the 2026-11-21 review). `memory/strategy.md` read fresh, unchanged (`DRY_RUN: false`). Read-only reconciliation: Alpaca `/v2/positions` = [] vs `portfolio.md` FLAT (0 live rows) → PASS. Equity $94,946.98, 100% cash, account ACTIVE.*
+
+### What's new this cycle
+- Week of 2026-11-23 (4 sessions, Thanksgiving week): book 100% cash all week. Portfolio 0.00% vs SPY +5.53% from the Fri close (−5.53 pts), or +0.63% from the Mon open (−0.63 pts). Regime BEAR all week, but SPY closed Nov-27 at $728.86, only ~0.2% below the 200MA ($730.29). A flip back to BULL is close.
+- **PEAD health got worse:** realized_health_60d **−3.468%** (n=175), down from −0.358%. ELEVATED_BAR stays on.
+- **🚨 market_open had zero commits again (Nov 23–27), checked in `git log` this run.** The last `market_open:` commit is still 2026-11-13. That is **4 weeks running, and it ran on only 1 of ~19 sessions.** REGN was planned for Fri Nov-27 (19 @ $980, stop $901.60) and was never executed.
+- **NEW: pre_market also missed sessions.** Checked in `git log`: there were no pre_market commits on Mon Nov-23 or Wed Nov-25 (it ran Tue and Fri). The outage is no longer limited to market_open. This is folded into N1 below.
+- Cash-drag evidence now covers four weeks: +2.0 / −2.6 / +8.4 / −0.6 to −5.5 pts.
+- Carry-forwards re-checked this run: `11%` is still in `routines/weekly_review.md:32`. Note: `routines/pre_market.md:99` and `routines/market_open.md:19` no longer print a literal "11%" on the matched lines (they point to the strategy.md field). The human should still check those files for any leftover 11% text. `CHRONIC_WATCH` in pre_market.md = 0. `portfolio.md` = **515,651 bytes** (up from 499,299, ~+16KB/week). `backtesting/data_cache/` holds only `.gitkeep`. `pead_health.md` is still `health_threshold_pct: 0.0`.
+
+### Anti-overfitting counters (Gate 3)
+
+| Proposal | Times backtested | Status |
+|----------|-----------------:|--------|
+| S1 — ELEVATED_BAR threshold −1.0% | 1 (2026-06-30, OOS-supported, not applied) | Not exhausted, no new test period. **At −3.468%, S1 would no longer flip posture to NORMAL** (−3.468 < −1.0). It would make no difference right now. |
+| S3-V1 — ATR stop tighter/capped | 1 (2026-06-25) REJECTED | Not re-tested |
+| S3-V2 — ATR stop wider/uncapped | 2 (2026-07-04, 2026-07-08) | **EXHAUSTED — needs new data or manual review.** Not re-tested. |
+| N2 — per-position cap for high-ATR names | 0 | MODERATE (2 weeks); not backtested |
+| M7 — cash-drag / SPY sleeve | 0 | Needs a purpose-built script (human to commission) |
+| S8 — execution micro-gates | 0 | Needs intraday-bar backtest tooling (none exists) |
+| All others | 0 | Procedural, or can't be backtested on daily bars |
+
+**No formal backtest was run this cycle.** The STRONG items fall into the same groups as before. Procedural: N1, S9, K1, M5, M6, S7, S2. Needs missing tooling: S8, M7. EXHAUSTED: S3-V2. Already OOS-tested with no new period since: S1.
+
+### ✅ Already implemented
+Same-day weekly-slot cap, macro deferral rule, partial profit-lock at +10%, 20% position cap in strategy.md, SPY 200MA regime gate, opening-range entry filter, S4 EDGAR shelf scan, S5 BIS export-control scan, S7b PEAD-stall Discord alert, immediate stop after fill. The ELEVATED_BAR selection filter also worked as intended this week: CEG beat by +30% but was dropped on negative drift.
+
+### 🔴 STRONG
+- **N1 — Scheduler outage: market_open (4 weeks, 1/~19 sessions) plus NEW pre_market gaps (Nov-23, Nov-25) + heartbeat. Flagged 7 weeks.** Human applies this; this routine does not. **Recommend:** (a) open both the market_open and pre_market scheduled tasks and check that each is enabled, its cron/time zone, and its last-run status, then repair or recreate them; (b) add a dead-man's switch: midday checks for same-day `pre_market:` and `market_open:` commits and posts a LOUD Discord alert if either is missing, with extra emphasis when `plan.md` has planned buys/sells. Urgency is rising: SPY is ~0.2% below its 200MA, so a BULL flip would raise the weekly cap from 2 to 5. A dead execution arm would then leave more planned trades unexecuted. And once positions are open, a missing market_open means no stop gets placed after a fill.
+- **S8 — Execution micro-gates vs momentum leaders (15+ weeks).** REGN now has ~11 planned-not-entered sessions, and most of those coincide with market_open not running. Fix N1 first. Option (c), defer-count→drop, needs no backtest. Options (a) and (b) need intraday tooling. No wording is endorsed.
+- **M7 — Cash-drag / core sleeve (9 weeks; four weeks of two-sided evidence).** Commission a sleeve+PEAD backtest if wanted (2022-2024 in-sample; 2025 and 2026 YTD out-of-sample; SPY buy-and-hold benchmark). No wording is endorsed.
+- **S9 — Sizing text 11% vs 20% (19+ weeks).** `routines/weekly_review.md:32` still says "11% cap". Change it to 20%, or edit strategy.md if 11% is what you want. Human applies this.
+- **M6 — `portfolio.md` rotation.** Now ~516KB and over the single-read limit, growing ~16KB/week. Archive the embedded audit comments with human sign-off. Also backfill `commit_sha <pending>` on the VRT rows.
+- **K1/W2 — `pending_review` backlog (~22-28 names; human triage).**
+- **S1 — ELEVATED_BAR threshold −1.0%.** OOS-supported but not applied. **Downgraded in urgency:** health at −3.468% fails both the 0.0 and −1.0 thresholds, so applying it now would change nothing. Keep it on file; it matters only after health recovers to between −1.0% and 0.0%.
+- **M5** Universe screen-source gap (10+ weeks) · **S7** Harden `compute_pead_health.py` (overlay fresh, computed 2026-11-22) · **S2** `CHRONIC_WATCH` (0 mentions; moot while flat) · **S6** folded into N1.
+
+### 🟡 MODERATE (not backtested)
+- **N2 — High-ATR name sizing cap (2 weeks; not re-flagged).** Promote on a third flagged week or a human-commissioned backtest.
+- **M1** Orphan stop queue · **M2** Max concurrent 8→10 (moot at 0/8) · **M3** GTC stop behavior · **M4** Sizing-correction process (folds into S9).
+
+### ⚪ WEAK / EXHAUSTED
+- **W1** Trailing-stop pre-alert at +8%: superseded.
+- **S3-V1** ATR stop tighter/capped: REJECTED (2026-06-25).
+- **S3-V2** ATR stop wider/uncapped: **EXHAUSTED — needs new data or manual review.**
+
+### Ranked summary
+
+| Rank | ID | Proposal | Tier | Recommended action |
+|-----:|----|----------|------|--------------------|
+| 1 | N1 | market_open (1/~19) + pre_market gaps; heartbeat | 🔴 STRONG | Human inspects/repairs BOTH scheduled tasks; midday commit-check alert |
+| 2 | S8 | Micro-gates vs momentum leaders | 🔴 STRONG | After N1; defer-count→drop needs no backtest |
+| 3 | M7 | Cash-drag / core sleeve | 🔴 STRONG | Decide; commission backtest |
+| 4 | S9 | 11%→20% in weekly_review.md | 🔴 STRONG | Human edit |
+| 5 | M6 | portfolio.md archive (516KB) | 🔴 STRONG | Human sign-off |
+| 6 | K1 | pending_review backlog | 🔴 STRONG (human action) | Triage pass |
+| 7 | M5 | Universe screen-source gap | 🔴 STRONG | Fix screen source |
+| 8 | S7 | Harden compute_pead_health.py | 🔴 STRONG | Commit retry/alert |
+| 9 | S2 | CHRONIC_WATCH | 🔴 STRONG | Implement |
+| 10 | S1 | ELEVATED_BAR threshold −1.0% | 🔴 STRONG (OOS-supported) | No effect at −3.47% health; hold |
+| 11 | N2 | High-ATR name sizing cap | 🟡 | Wait for evidence |
+| 12–15 | M1–M4 | | 🟡 | Unchanged |
+| — | W1, S3-V1, S3-V2 | | ⚪ | No action |
+
+*Recommendations only. This routine did not edit `memory/strategy.md` or any live routine file.*
