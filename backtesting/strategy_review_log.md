@@ -2185,3 +2185,82 @@ Same-day weekly-slot cap, macro deferral rule, partial profit-lock at +10%, 20% 
 | — | W1, S3-V1, S3-V2 | | ⚪ | No action |
 
 *Recommendations only. This routine did not edit `memory/strategy.md` or any live routine file.*
+
+## 2026-12-05 — Weekly Strategy Review
+
+*Source: `memory/lessons.md` through the week of 2026-11-30 (one new entry since the 2026-11-28 review). `memory/strategy.md` read fresh and unchanged (`DRY_RUN: false`). Read-only reconciliation: Alpaca `/v2/positions` = [] vs `portfolio.md` FLAT (0 live rows) → PASS. `/v2/orders?status=open` = []. Equity $94,946.98, 100% cash, account ACTIVE.*
+
+### What's new this cycle
+- **🎯 ROOT CAUSE FOUND for N1, the market_open outage (checked this run with a read-only listing of the account's scheduled tasks).** Every trading scheduled task uses a **UTC cron with no `CRON_TZ`**, and none was shifted when US daylight saving ended on **Sun 2026-11-01**. Since then every routine fires **one hour earlier in ET** than it was designed to:
+
+  | Scheduled task | Cron (UTC) | Fired in ET under EDT (≤ Oct 31) | Fires in ET under EST (now) | Effect |
+  |---|---|---|---|---|
+  | pre_market | `0 12 * * 1-5` | 08:00 | 07:00 | Still pre-open; harmless |
+  | **market_open** | `50 13 * * 1-5` | 09:50 | **08:50, 40 min BEFORE the open** | `/v2/clock` reports `is_open=false`, so the routine posts "market closed — skipping" and exits **without a commit**. Last run: Fri Dec-04, fired 13:50:55Z, finished 13:52:01Z (66 s), status SUCCEEDED. This is exactly the "dark execution arm" pattern. |
+  | midday | `0 16 * * 1-5` | 12:00 | 11:00 | Still intraday; ok |
+  | **market_close** | `45 19 * * 1-5` | 15:45 | **14:45** | Explains the "market_close fires ~73 min early" defect in lessons.md |
+  | weekly_review | `0 21 * * 5` | 17:00 | 16:00 | The routine expects 16:30; borderline |
+  | strategy_review | `0 14 * * 6` | 10:00 | 09:00 | Harmless |
+
+  The market_open scheduled task is **enabled and firing every weekday**, and its last-run status is SUCCEEDED. That is why nothing ever looked broken: the routine runs, correctly sees a closed market, and exits. The timing lines up with the evidence. Market_open was healthy through Oct-30 (VRT executed 10-29; the 10-30 run is logged in portfolio.md), and the outage began right after the Nov-1 DST change. The isolated 2026-11-13 commit reported by earlier reviews is unexplained (it may have been a manual or late run). The **pre_market gaps on Nov-23/25 have a different, still-unknown cause**: pre_market ran all 5 sessions this week, and its 07:00 ET fire time is still valid.
+- Week of 2026-11-30: book 100% cash all week. Portfolio 0.00% vs SPY −0.10% (+0.10 pts), or vs SPY −0.49% from the Mon open (+0.49 pts). Regime went BEAR → BULL on Dec-1 (SPY reclaimed its 200MA), the "bull-and-weak" case. PEAD health was **−3.234%** (n=180, up from −3.468%), so ELEVATED_BAR stays on. REGN was planned Mon (18 @ $1,000) and never executed (market_open skipped, see above). REGN then aged out as stale Tue–Fri. pre_market ran all 5 sessions.
+- Cash-drag evidence now covers five weeks: +2.0 / −2.6 / +8.4 / −0.6 to −5.5 / +0.1 to +0.5 pts.
+- **Correction to the 2026-11-28 entry:** that entry said `routines/pre_market.md:99` and `routines/market_open.md:19` no longer contain "11%". **They do:** both still say "(currently **11%**)", and so does `routines/weekly_review.md:32`. Three files carry the stale value.
+- Carry-forwards re-checked this run: `portfolio.md` = **537,163 bytes** (up from 515,651, ~+21KB/week). `backtesting/data_cache/` holds only `.gitkeep`. `CHRONIC_WATCH` in pre_market.md = 0. watchlist has 27 `pending_review` mentions. `pead_health.md` is still `health_threshold_pct: 0.0`.
+
+### Anti-overfitting counters (Gate 3)
+
+| Proposal | Times backtested | Status |
+|----------|-----------------:|--------|
+| S1 — ELEVATED_BAR threshold −1.0% | 1 (2026-06-30, OOS-supported, not applied) | No new test period. Would change nothing at −3.234% health |
+| S3-V1 — ATR stop tighter/capped | 1 (2026-06-25) REJECTED | Not re-tested |
+| S3-V2 — ATR stop wider/uncapped | 2 (2026-07-04, 2026-07-08) | **EXHAUSTED — needs new data or manual review.** Not re-tested |
+| N2 — per-position cap for high-ATR names | 0 | MODERATE; not backtested |
+| M7 — cash-drag / SPY sleeve | 0 | Needs a purpose-built script (human to commission) |
+| S8 — execution micro-gates | 0 | Needs intraday-bar backtest tooling (none exists) |
+| All others | 0 | Procedural, or can't be backtested on daily bars |
+
+**No formal backtest was run this cycle.** Every STRONG item falls into one of these groups: procedural or configuration (N1, S9, K1, M5, M6, S7, S2), needs missing tooling (S8, M7), EXHAUSTED (S3-V2), or already OOS-tested with no new period since (S1).
+
+### ✅ Already implemented
+Same-day weekly-slot cap, macro deferral rule, partial profit-lock at +10%, 20% position cap in strategy.md, SPY 200MA regime gate, opening-range entry filter, S4 EDGAR shelf scan, S5 BIS export-control scan (it correctly dropped DELL this week), S7b PEAD-stall Discord alert, immediate stop after fill, ELEVATED_BAR selection filter (it correctly dropped CRM, VEEV, KR, MRVL, and CPRT this week).
+
+### 🔴 STRONG
+- **N1 — Scheduler: DST/UTC cron drift (ROOT CAUSE IDENTIFIED). Flagged 8 weeks.** Human applies this; this routine does not, and it changed no scheduled task. **Recommend:** edit each trading scheduled task to an ET-anchored cron so it survives future DST changes. Example: market_open `CRON_TZ=America/New_York 50 9 * * 1-5`, pre_market `CRON_TZ=America/New_York 0 8 * * 1-5`, midday `CRON_TZ=America/New_York 0 12 * * 1-5`, market_close `CRON_TZ=America/New_York 45 15 * * 1-5`, weekly_review `CRON_TZ=America/New_York 30 16 * * 5`, strategy_review `CRON_TZ=America/New_York 0 10 * * 6`. The minimal fix is to shift the UTC hours +1, but that breaks again in March. **Also:** (b) keep the heartbeat recommendation, adjusted. market_open's skip path should post a distinct LOUD alert when the clock says closed on a weekday that is not a holiday and `plan.md` has planned actions; a plain "market closed — skipping" hid this for 5 weeks. (c) Investigate the Nov-23 and Nov-25 pre_market gaps separately. **Urgency: high.** The regime is now BULL. Once health recovers, the weekly cap goes back to 5, and with open positions a skipped market_open also means no stop gets placed after a fill. Next fire is Mon Dec-07 at 08:50 ET, which will skip again unless the cron is fixed.
+- **S8 — Execution micro-gates vs momentum leaders (16+ weeks).** REGN logged ~13 planned-not-entered sessions, and most of them were caused by N1. REGN has now gone stale, so re-assess after N1 is fixed. Option (c), defer-count→drop, needs no backtest. Options (a) and (b) need intraday tooling. No wording is endorsed.
+- **M7 — Cash-drag / core sleeve (10 weeks; five weeks of two-sided evidence).** Some of the cash drag is an N1 artifact, because planned trades were never executed. Commission a sleeve+PEAD backtest if wanted (2022-2024 in-sample; 2025 and 2026 YTD out-of-sample; SPY buy-and-hold benchmark). No wording is endorsed.
+- **S9 — Sizing text 11% vs 20% (20+ weeks).** Three routine files still say 11%: `routines/pre_market.md:99`, `routines/market_open.md:19`, and `routines/weekly_review.md:32`. Change them to 20%, or edit strategy.md if 11% is what you want. Human applies this.
+- **M6 — `portfolio.md` rotation.** Now ~537KB and growing ~21KB/week. Archive the embedded audit comments with human sign-off. Also backfill `commit_sha <pending>` on the VRT rows.
+- **K1/W2 — `pending_review` backlog (~22-28 names including DKS; human triage).**
+- **S1 — ELEVATED_BAR threshold −1.0%.** OOS-supported but not applied. No effect at −3.234% health; hold.
+- **M5** Universe screen-source gap · **S7** Harden `compute_pead_health.py` (overlay fresh; computed 2026-11-29) · **S2** `CHRONIC_WATCH` (moot while flat).
+
+### 🟡 MODERATE (not backtested)
+- **N2 — High-ATR name sizing cap (2 weeks; not re-flagged).** Promote on a third flagged week or a commissioned backtest.
+- **M1** Orphan stop queue · **M2** Max concurrent 8→10 (moot at 0/8) · **M3** GTC stop behavior · **M4** Sizing-correction process (folds into S9).
+
+### ⚪ WEAK / EXHAUSTED
+- **W1** Trailing-stop pre-alert at +8%: superseded.
+- **S3-V1** ATR stop tighter/capped: REJECTED (2026-06-25).
+- **S3-V2** ATR stop wider/uncapped: **EXHAUSTED — needs new data or manual review.**
+- **Market_close early-fire defect:** folded into N1 (same root cause).
+
+### Ranked summary
+
+| Rank | ID | Proposal | Tier | Recommended action |
+|-----:|----|----------|------|--------------------|
+| 1 | N1 | UTC cron drift after DST: market_open fires 08:50 ET and skips | 🔴 STRONG | Human re-schedules the trading tasks with `CRON_TZ=America/New_York` before Mon Dec-07; louder skip alert |
+| 2 | S8 | Micro-gates vs momentum leaders | 🔴 STRONG | Re-assess after N1 |
+| 3 | M7 | Cash-drag / core sleeve | 🔴 STRONG | Decide; commission backtest |
+| 4 | S9 | 11%→20% in 3 routine files | 🔴 STRONG | Human edit |
+| 5 | M6 | portfolio.md archive (537KB) | 🔴 STRONG | Human sign-off |
+| 6 | K1 | pending_review backlog | 🔴 STRONG (human action) | Triage pass |
+| 7 | M5 | Universe screen-source gap | 🔴 STRONG | Fix screen source |
+| 8 | S7 | Harden compute_pead_health.py | 🔴 STRONG | Commit retry/alert |
+| 9 | S2 | CHRONIC_WATCH | 🔴 STRONG | Implement |
+| 10 | S1 | ELEVATED_BAR threshold −1.0% | 🔴 STRONG (OOS-supported) | No effect at −3.23% health; hold |
+| 11 | N2 | High-ATR name sizing cap | 🟡 | Wait for evidence |
+| 12–15 | M1–M4 | | 🟡 | Unchanged |
+| — | W1, S3-V1, S3-V2 | | ⚪ | No action |
+
+*Recommendations only. This routine did not edit `memory/strategy.md`, any live routine file, or any scheduled task.*
