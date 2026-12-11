@@ -9,3 +9,4 @@ Append-only ledger of every fill. Entries older than 30 days are rotated to `mem
 <!-- market_close 2026-12-03: rotated 1× 2026-11-02 VRT sell row (31d > 30-day window) → archive/trade_log_2026-11.md (new file for Nov-2026). Oldest remaining: 2026-11-13 (REGN defer, 20d, within window). VRT buy+sell commit_sha still <pending> (human backfill). -->
 <!-- market_close 2026-12-04: NO rotation (oldest data row 2026-11-13 REGN defer = 21d, within 30-day window). VRT buy+sell commit_sha still <pending> (human backfill). -->
 <!-- market_close 2026-12-08: NO rotation (oldest data row 2026-11-13 REGN defer = 25d, within 30-day window). VRT buy+sell commit_sha still <pending> (human backfill). -->
+<!-- market_close 2026-12-11: NO rotation (oldest data row 2026-11-13 REGN defer = 28d, within 30-day window). VRT buy+sell commit_sha still <pending> (human backfill). -->

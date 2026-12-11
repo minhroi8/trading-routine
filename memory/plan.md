@@ -4,7 +4,7 @@ Handoff from `pre_market` → `market_open`. Rewritten fresh each pre-market. `m
 
 ## Date
 
-_(awaiting next pre_market — reset by market_close 2026-12-10)_
+_(awaiting next pre_market — reset by market_close 2026-12-11)_
 
 ## Planned buys
 
