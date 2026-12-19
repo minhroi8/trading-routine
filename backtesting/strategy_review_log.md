@@ -2337,3 +2337,87 @@ Same-day weekly-slot cap, macro deferral rule, partial profit-lock at +10%, 20% 
 | — | W1, S3-V1, S3-V2 | | ⚪ | No action |
 
 *Recommendations only. This routine did not edit `memory/strategy.md`, any live routine file, or any scheduled task.*
+
+---
+
+## 2026-12-19 — Weekly Strategy Review
+
+*Source: `memory/lessons.md` through the week of 2026-12-14 (one new entry since the 2026-12-12 review). `memory/strategy.md` read fresh and unchanged (`DRY_RUN: false`). Read-only reconciliation: Alpaca `/v2/positions` = [] vs `portfolio.md` FLAT (0 live rows) → PASS. `/v2/orders?status=open` = []. Equity $94,946.98, 100% cash, account ACTIVE.*
+
+### What's new this cycle
+- **🔑 NEW ROOT CAUSE for the funnel starvation (M5): the universe liquidity filter runs on the IEX feed, which carries only ~3–7% of consolidated volume.** `scripts/universe_refresh_run.py` (lines ~222 and ~1006) applies `avg_dv < 20_000_000` to `feed=iex` bars. strategy.md's "$20M/day" is meant as real (consolidated) dollar volume, but on IEX it acts like a ~$300M–$700M consolidated bar. Evidence, checked read-only this run over the same 20-session window the Dec-13 screen used (to Dec-12):
+
+  | Ticker | IEX 20d ADV | SIP (consolidated) 20d ADV | Dec-13 screen |
+  |---|---:|---:|---|
+  | JBL (S&P 500, in `scripts/sp500_source.csv`) | $17.6M | $265M | **Rejected** (the +22.5% beat that cleared the bar this week) |
+  | AVAV | $7.0M | $200M | Rejected |
+  | SAIC | $6.7M | $90M | Rejected |
+  | AAPL (reference) | $454M | $14.8B | Passed (IEX ≈ 3.1% of SIP) |
+
+  This explains the screen result `273 passed / 1221 rejected; large=262, mid=11, small=0`. The S&P 400 and S&P 600 are almost entirely filtered out. The S&P 500 loses liquid names like JBL. SIP daily bars are reachable with this account's keys (historical data, not real-time), so the fix is a one-word feed change (`iex` → `sip`) plus an end date before the current day. **Human applies this; this routine edited no script or routine file.** This upgrades M5 from "screen-source gap" to a diagnosed defect, and it is the best single lever on the 0-entry streak besides N1.
+- **🚨 N1 is still NOT fixed. This is the third review since the diagnosis.** A read-only listing of the scheduled tasks shows every trading task still has `updated_at` 2026-10-15. market_open is still `50 13 * * 1-5`, with its last fire at Fri Dec-18 13:50Z (08:50 ET), SUCCEEDED in 90 s, and no commit. **Next fire is Mon Dec-21 13:50Z, which will skip again.** The outage is now in its **seventh** week.
+- **N3 recurred, so it is promoted to STRONG.** pre_market left no commit on **Wed Dec-16**, the fourth instance after Nov-23, Nov-25, and Dec-11, across three distinct weeks. The pre_market cron (`0 12`, 07:00 ET) fires well before the open, so DST does not explain it. The weekly_review's attribution to "the same DST family" is not supported. The cause is still unknown, and the human needs to read the Dec-16 pre_market session.
+- **Correction to the cash-drag tally in the 2026-12-12 entry.** That entry said the six-week net was "+10 to +16 pts for cash"; the correct sum was **+5.1 to +10.8**. With this week's −2.8 to −3.1, the **seven-week net is about +2.0 to +8.0 pts in favour of cash**. The evidence is close to neutral and still mostly an N1 / M5 artifact.
+- Week of 2026-12-14: book 100% cash. Portfolio 0.00% vs SPY +3.11% (−3.11 pts). Regime BEAR all week. PEAD health **−2.014%** (n=284), still improving (−3.23 → −2.61 → −2.01), so ELEVATED_BAR stays on. 0 plannable names. Watchlist adds: SAIC, CHWY, JBL.
+- Carry-forwards re-checked this run: `portfolio.md` = **580,292 bytes** (up ~24KB). The three routine files still say "11%": `pre_market.md:99`, `market_open.md:19`, `weekly_review.md:32`. `CHRONIC_WATCH` = 0. watchlist `pending_review` mentions = 33. `pead_health.md` is fresh (computed 2026-12-13) and still `health_threshold_pct: 0.0`. `backtesting/data_cache/` holds only `.gitkeep`.
+
+### Anti-overfitting counters (Gate 3)
+
+| Proposal | Times backtested | Status |
+|----------|-----------------:|--------|
+| S1 — ELEVATED_BAR threshold −1.0% | 1 (2026-06-30, OOS-supported, not applied) | No new test period. No effect at −2.014% health |
+| S3-V1 — ATR stop tighter/capped | 1 (2026-06-25) REJECTED | Not re-tested |
+| S3-V2 — ATR stop wider/uncapped | 2 (2026-07-04, 2026-07-08) | **EXHAUSTED — needs new data or manual review.** Not re-tested |
+| M5 — IEX→SIP liquidity feed | 0 | Data-correctness fix to match strategy.md's stated rule, not a rule change. No backtest needed (the backtests already ran on a wider universe) |
+| N2 — high-ATR sizing cap | 0 | MODERATE |
+| M7 — cash-drag / SPY sleeve | 0 | Needs a purpose-built script |
+| S8 — execution micro-gates | 0 | Needs intraday tooling |
+| All others | 0 | Procedural, or can't be backtested on daily bars |
+
+**No formal backtest was run this cycle.** Every STRONG item is procedural or configuration (N1, N3, M5, S9, K1, M6, S7, S2), needs missing tooling (S8, M7), is EXHAUSTED (S3-V2), or was already OOS-tested with no new period since (S1).
+
+### ✅ Already implemented
+Same-day weekly-slot cap, macro deferral rule, partial profit-lock at +10%, 20% position cap in strategy.md, SPY 200MA regime gate, opening-range entry filter, S4 EDGAR shelf scan, S5 BIS export-control scan (it flagged DELL, AVGO, MRVL, and NVDA), S7b PEAD-stall alert, immediate stop after fill, ELEVATED_BAR selection filter (it dropped ORCL, MU, NKE, CTAS, ADBE, COST, SNPS, and ULTA this week).
+
+### 🔴 STRONG
+- **N1 — Scheduler DST/UTC cron drift. NOT APPLIED. Flagged 10 weeks.** Human applies this; this routine changed no scheduled task. **Recommend (unchanged):** market_open `CRON_TZ=America/New_York 50 9 * * 1-5` (or `35 9`), pre_market `CRON_TZ=America/New_York 0 8 * * 1-5`, midday `CRON_TZ=America/New_York 0 12 * * 1-5`, market_close `CRON_TZ=America/New_York 45 15 * * 1-5`, weekly_review `CRON_TZ=America/New_York 30 16 * * 5`, strategy_review `CRON_TZ=America/New_York 0 10 * * 6`, portfolio_advisor `CRON_TZ=America/New_York 0 7 * * 2,3,4`. Avoid a pure-UTC +1h shift, because it breaks on 2027-03-14. Also add a LOUD skip alert in market_open. **Urgency: high.** Mon Dec-21 will skip.
+- **M5 — Universe liquidity filter on IEX feed (UPGRADED: root cause found).** Recommended change, human applies: in `scripts/universe_refresh_run.py` (and `scripts/universe_refresh.py`), switch the ADV bars from `feed=iex` to `feed=sip`, ending the window at the prior session's close, and keep `MIN_ADV_20D = 20_000_000` unchanged. That makes the code match strategy.md as written, so strategy.md needs no edit. Update the "(IEX feed)" text in `routines/universe_refresh.md` step 2 to match. Expected effect: universe goes from ~273 names to most of the ~1,500. JBL, AVAV, SAIC and most S&P 400/600 names become screenable. **Caveat for the human:** a wider universe means more candidates reach the >20% ELEVATED_BAR. The bar and caps stay as they are, but expect pre_market to do more work.
+- **N3 — Silent pre_market no-commit runs (PROMOTED: Nov-23, Nov-25, Dec-11, Dec-16; 3 distinct weeks).** This is not DST. The human reads the Dec-16 pre_market session to find the early-exit path. The likely fix is to require a commit or Discord post on every exit branch.
+- **S8 — Execution micro-gates vs momentum leaders (18+ weeks).** Moot until N1 is fixed. Option (c), defer-count→drop, needs no backtest. No wording is endorsed.
+- **S9 — Sizing text 11% vs 20% (22+ weeks).** Three routine files: `pre_market.md:99`, `market_open.md:19`, `weekly_review.md:32`. Human edit.
+- **M6 — `portfolio.md` rotation (~580KB, +~24KB/week).** Archive the audit comments with human sign-off. Backfill the VRT `commit_sha <pending>`.
+- **K1/W2 — `pending_review` backlog (~33 mentions; SAIC, CHWY, and JBL added this week).** Partly self-resolving: if M5 is applied, JBL and SAIC re-enter through the universe.
+- **M7 — Cash-drag / core sleeve (12 weeks).** Seven-week net is about +2 to +8 pts for cash (corrected), so the evidence is near neutral. Commission the sleeve+PEAD backtest before deciding. No wording is endorsed.
+- **S1 — ELEVATED_BAR threshold −1.0%.** OOS-supported but not applied. Health is −2.01% and improving about +0.6 pts/week; at that pace the −1% to 0% band arrives in about 2 weeks. **Worth deciding now.**
+- **S7** Harden `compute_pead_health.py` (overlay fresh) · **S2** `CHRONIC_WATCH` (moot while flat).
+
+### 🟡 MODERATE (not backtested)
+- **N2** High-ATR name sizing cap (2 weeks; not re-flagged).
+- **M1** Orphan stop queue · **M2** Max concurrent 8→10 (moot) · **M3** GTC stop behavior · **M4** Sizing-correction process (folds into S9).
+
+### ⚪ WEAK / EXHAUSTED
+- **W1** Trailing-stop pre-alert at +8%: superseded.
+- **S3-V1** ATR stop tighter/capped: REJECTED.
+- **S3-V2** ATR stop wider/uncapped: **EXHAUSTED — needs new data or manual review.**
+- **Market_close early-fire:** folded into N1.
+
+### Ranked summary
+
+| Rank | ID | Proposal | Tier | Recommended action |
+|-----:|----|----------|------|--------------------|
+| 1 | N1 | UTC cron drift: market_open skips every day. **Still unfixed** | 🔴 STRONG | Re-schedule all tasks with `CRON_TZ=America/New_York` before Mon Dec-21 |
+| 2 | M5 | Universe ADV filter on IEX (JBL $17.6M IEX vs $265M SIP) | 🔴 STRONG (root cause NEW) | `feed=iex` → `feed=sip` in universe_refresh scripts before Sun Dec-20 refresh |
+| 3 | N3 | Silent pre_market no-commit runs (4 instances) | 🔴 STRONG (promoted) | Read the Dec-16 session; harden the exit paths |
+| 4 | S1 | ELEVATED_BAR threshold −1.0% | 🔴 STRONG (OOS-supported) | Decide now; health is near the band |
+| 5 | S9 | 11%→20% in 3 routine files | 🔴 STRONG | Human edit |
+| 6 | M6 | portfolio.md archive (580KB) | 🔴 STRONG | Human sign-off |
+| 7 | K1 | pending_review backlog (~33) | 🔴 STRONG | Triage; partly resolved by M5 |
+| 8 | S8 | Micro-gates / defer-count→drop | 🔴 STRONG | After N1 |
+| 9 | M7 | Cash-drag / core sleeve | 🔴 STRONG (evidence near neutral) | Commission backtest |
+| 10 | S7 | Harden compute_pead_health.py | 🔴 STRONG | Commit retry/alert |
+| 11 | S2 | CHRONIC_WATCH | 🔴 STRONG | Implement |
+| 12 | N2 | High-ATR sizing cap | 🟡 | Wait |
+| 13–16 | M1–M4 | | 🟡 | Unchanged |
+| — | W1, S3-V1, S3-V2 | | ⚪ | No action |
+
+*Recommendations only. This routine did not edit `memory/strategy.md`, any live routine file, any script, or any scheduled task.*
