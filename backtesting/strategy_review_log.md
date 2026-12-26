@@ -2421,3 +2421,105 @@ Same-day weekly-slot cap, macro deferral rule, partial profit-lock at +10%, 20% 
 | — | W1, S3-V1, S3-V2 | | ⚪ | No action |
 
 *Recommendations only. This routine did not edit `memory/strategy.md`, any live routine file, any script, or any scheduled task.*
+
+
+---
+
+## 2026-12-26 — Weekly Strategy Review
+
+*Source: `memory/lessons.md` through the week of 2026-12-21 (one new entry since the 2026-12-19 review). `memory/strategy.md` read fresh and unchanged (`DRY_RUN: false`). Read-only reconciliation: Alpaca `/v2/positions` = [] vs `portfolio.md` FLAT (0 live rows) → PASS. Equity $94,946.98, 100% cash, account ACTIVE.*
+
+### What's new this cycle
+- **🔁 S1 endorsement WITHDRAWN after a retest on new data.** Every review since 2026-06-30 has carried S1 (ELEVATED_BAR threshold 0% → −1.0%) as "OOS-supported", and last week's said to decide it now. Two things were wrong. (1) The June out-of-sample result was "identical" only because **no trade fell in the −1% to 0% band** in 2025 or 2026, so it tested nothing. (2) Later reviews said there was no new test period, but Jun-5 → Dec-24 2026 was available. With that data added, S1 does not hold out-of-sample. Details below.
+- **⚠️ The strategy itself has lost money in 2026 in backtest.** Enhanced set, ungated: 60 trades in 2026, 31.7% win, −1.51% avg, PF 0.66. For Jun-5 → Dec-24 alone: 30 trades, 26.7% win, −2.44% avg, PF 0.46 (SPY −1.4% over that span, +9.6% for 2026 to date). This matters for N1 and M5: fixing them restores execution and widens the funnel for a signal that is currently losing. They are still defects worth fixing, but they should not be expected to recover the cash drag.
+- **Correction to the week-of-2026-12-21 lessons entry: JBL probably would NOT have filled.** That entry says JBL "WOULD have filled had market_open fired" because it traded below the plan limit. It did not apply `market_open.md` Gate 6e, which needs price **above** the 09:30–09:45 opening-range high (ORH) at 09:50 ET. Checked read-only against Alpaca 1-min and 5-min bars:
+
+  | Date | ORH (IEX / SIP) | Price at 09:50 (IEX / SIP close) | Gate 6e |
+  |---|---|---|---|
+  | Dec-23 | $298.55 / $299.09 | $298.40 / $298.38 | Defer, narrowly (IEX printed $299.13 at 09:49) |
+  | Dec-24 | $304.23 / $304.23 | $303.18 at 09:51 / $302.66 | Defer |
+
+  The 21-EMA and OR-width gates both passed. Dec-23 is close enough that the exact run second matters. JBL closed at $300.94 on Dec-24, so even a Dec-23 fill near $299 would be up only about $120 on 62 shares. The outage is real and did leave a live plan unprocessed twice, but the claimed trade loss is not established.
+- **🚨 N1 still NOT fixed (fourth review since diagnosis).** The scheduled-task listing shows market_open still on `50 13 * * 1-5` with `updated_at` 2026-10-15. **Next fire is Mon Dec-28 13:50Z = 08:50 ET, which will skip.** Zero `market_open` commits for an eighth week.
+- **M5 still NOT applied.** Both universe scripts still use `feed=iex`. The Dec-20 rebuild passed 283 of 1,500 (large 270, mid 13, **small 0**). JBL got in this time at $23.8M IEX ADV, helped by earnings-week volume, so its presence is not evidence of a fix.
+- **NEW M8 — the two SPY 200MA readings use different price series.** `pead_health.md` uses dividend-adjusted closes. The Alpaca URL in `strategy.md` has no `adjustment` parameter, so pre_market gets raw closes and an average about $4 higher. At the Dec-23 close ($734.4) the adjusted MA was $732.5 (BULL) and the raw MA was $736.7 (BEAR), so the Dec-24 plan ran BEAR on a day the adjusted series read BULL. It had no effect on the plan because ELEVATED_BAR kept the same bar and cap. At the Dec-24 close ($740.2) both read BULL ($732.9 adjusted, $737.0 raw).
+- **Regime outlook.** If SPY holds, Sunday's refresh will read BULL. Realized health recomputes to about −1.7% as of Dec-25, so ELEVATED_BAR should stay on and the >20% bar and cap of 2 would not change.
+- Week of 2026-12-21: portfolio 0.00% vs SPY +1.76% (−1.76 pts). Eight-week cash-vs-SPY net is about **+0.2 to +6.8 pts in favour of cash**.
+- N3 did not recur: pre_market committed on all four trading days.
+
+### Anti-overfitting counters (Gate 3)
+
+| Proposal | Times backtested | Status |
+|----------|-----------------:|--------|
+| S1 — ELEVATED_BAR threshold −1.0% | **2** (2026-06-30 "supported" but with an empty OOS band; **2026-12-26 NOT SUPPORTED**) | **Do not re-test on data through 2026-12-24.** Needs a materially larger new band sample |
+| S3-V1 — ATR stop tighter/capped | 1 (2026-06-25) REJECTED | Not re-tested |
+| S3-V2 — ATR stop wider/uncapped | 2 (2026-07-04, 2026-07-08) | **EXHAUSTED — needs new data or manual review.** Not re-tested |
+| M5 — IEX→SIP liquidity feed | 0 | Data-correctness fix, not a rule change |
+| N2, M7, S8 | 0 | N2 MODERATE; M7 and S8 need purpose-built tooling |
+| All others | 0 | Procedural or configuration |
+
+### ✅ Already implemented
+Same-day weekly-slot cap, macro deferral rule, partial profit-lock at +10%, 20% position cap in strategy.md, SPY 200MA regime gate, opening-range entry filter, S4 EDGAR shelf scan (ran on JBL), S5 BIS scan (ran on JBL), S7b PEAD-stall alert, immediate stop after fill, ELEVATED_BAR selection filter.
+
+### 🔴 STRONG
+
+#### S1 — ELEVATED_BAR threshold −1.0% (BACKTESTED this cycle: ❌ NOT SUPPORTED out-of-sample)
+
+Single change, −1.0% vs the live 0.0%; no other variant was tried. Enhanced trade set, gate applied as a block (same method as 2026-06-30).
+
+| Period | 0.0% (baseline) | −1.0% (proposed) | Trades in the −1% to 0% band | SPY |
+|---|---|---|---|---:|
+| 2022–2024 (in-sample) | n=139, 59.0% win, +1.77%, PF 1.69 | n=157, 58.0%, +1.89%, PF 1.72 | n=18, +2.83%, PF 1.95 | +28.2% |
+| 2025 (OOS) | n=42, 52.4%, +2.14%, PF 1.72 | identical | **n=0** | +18.0% |
+| 2026 to Dec-24 (OOS) | n=30, 23.3%, −0.96%, PF 0.75 | n=39, 25.6%, **−1.18%, PF 0.72** | n=9, 33.3%, −1.89%, PF 0.66 | +9.6% |
+| *of which new: Jun-5 → Dec-24* | n=19, 26.3%, −2.15%, PF 0.41 | n=28, 28.6%, −2.07%, PF 0.52 | same 9 trades | −1.4% |
+
+- **Live-style check.** ELEVATED_BAR raises the surprise bar to >20% rather than blocking. Modelled that way, 2026 is −2.24% / PF 0.54 at 0.0% and −2.36% / PF 0.52 at −1.0%. Same direction.
+- **Verdict.** The gain is in-sample only. The one out-of-sample period with any trades in the band got slightly worse, and those trades lost money. The new-data slice on its own is mixed (avg and PF slightly better, still clearly negative). With n=9 this is weak evidence *against* S1, but there is no out-of-sample evidence *for* it, which is what the bar requires. **Keep `HEALTH_THRESHOLD = 0.0`. No wording is endorsed, and the 2026-06-30 wording is withdrawn.**
+- **Method.** 2022–2025 from the committed `backtest_signal_health_candidates.csv`. 2026 was refetched from yfinance (S&P 500, 2,090 EPS-beat trades from Sep-2025, 0 tickers missing) using the unmodified engine in `backtest_pead_2026_ytd.py`. Checks: the in-sample rows match the 2026-06-30 table exactly, and health as of Dec-20 recomputes to −1.74% vs −1.754% live.
+- **Limits.** Today's S&P 500 membership is applied to the past. The guidance, news and opening-range filters are not modelled. The old CSV's Jan–Jun 2026 rows marked unfinished trades at Jun-4 (ungated avg +1.44%); refetched with real exits, that slice is −0.58%, so earlier 2026 YTD figures were flattered.
+- **Side observation, not a proposal.** On all EPS beats since Jun-5, entries made while health was ≥0 did *worst* (n=489, −1.05% avg) and those below −1% did best (n=64, −0.10%). The overlay did not discriminate in this window, which fits its documented lag at regime turns.
+
+#### Other STRONG items (not backtestable: configuration, procedure, or missing tooling)
+- **N1 — Scheduler DST/UTC cron drift. NOT APPLIED. Flagged 11 weeks.** Human applies this; this routine changed no scheduled task. **Recommend (unchanged):** market_open `CRON_TZ=America/New_York 50 9 * * 1-5`, midday `CRON_TZ=America/New_York 0 12 * * 1-5`, market_close `CRON_TZ=America/New_York 45 15 * * 1-5` (or after 16:00 for official closes), pre_market `CRON_TZ=America/New_York 0 8 * * 1-5`, weekly_review `CRON_TZ=America/New_York 30 16 * * 5`, strategy_review `CRON_TZ=America/New_York 0 10 * * 6`, portfolio_advisor `CRON_TZ=America/New_York 0 7 * * 2,3,4`. Pair it with a loud alert when `plan.md` has live rows and market_open leaves no commit. **Before applying, note that this turns live paper entries back on while 2026 backtest results are negative.**
+- **M5 — Universe liquidity filter on the IEX feed. NOT APPLIED.** `feed=iex` → `feed=sip` in `scripts/universe_refresh_run.py:222` and `scripts/universe_refresh.py:167`, window ending at the prior close, `MIN_ADV_20D` unchanged. Next refresh: Sun Dec-27 22:00Z.
+- **N3 — Silent pre_market no-commit runs.** No recurrence. The Dec-16 session is still unread. Require a commit or Discord post on every exit branch.
+- **S9 — Sizing text 11% vs 20% (23+ weeks).** `pre_market.md:99`, `market_open.md:19`, `weekly_review.md:32`. The JBL plan had to override the stale text, so this now touches live orders.
+- **S8 — Execution micro-gates.** JBL adds two likely ORH deferrals to the pattern. Still needs intraday tooling to test. No wording is endorsed.
+- **M7 — Cash-drag / core sleeve (13 weeks).** Eight-week evidence is near neutral. Commission a sleeve+PEAD backtest before deciding.
+- **M6 — `portfolio.md` rotation (602KB, +~22KB this week).** Human sign-off; backfill the VRT `commit_sha <pending>`.
+- **K1/W2 — `pending_review` backlog (~33 mentions).** JBL, DKS and FIVE rows are redundant now that those names are in the universe.
+- **S7** Harden `compute_pead_health.py` (overlay fresh) · **S2** `CHRONIC_WATCH` (moot while flat).
+
+### 🟡 MODERATE (not backtested)
+- **M8 (NEW, 1 week) — Use one price series for the 200MA regime gate.** The backtests that justified the gate used adjusted closes, so the consistent fix would be `adjustment=all` on the Alpaca call. It would be promoted if the mismatch changes an actual entry decision.
+- **M9 (NEW, 1 week) — Let midday act as an execution fallback for an unprocessed plan.** From the 2026-12-21 lessons. The alert half belongs with N1. The order-placing half is not recommended: it needs a scope change, it would bypass the 09:50 opening-range check, and fixing N1 removes the need.
+- **N2** High-ATR sizing cap (2 weeks; not re-flagged) · **M1** Orphan stop queue · **M2** Max concurrent 8→10 (moot) · **M3** GTC stop behavior · **M4** Sizing-correction process (folds into S9).
+
+### ⚪ WEAK / EXHAUSTED
+- **W1** Trailing-stop pre-alert at +8%: superseded.
+- **S3-V1** ATR stop tighter/capped: REJECTED.
+- **S3-V2** ATR stop wider/uncapped: **EXHAUSTED — needs new data or manual review.**
+- **Market_close early-fire:** folded into N1.
+- **S1** moves here from next cycle unless new evidence appears.
+
+### Ranked summary
+
+| Rank | ID | Proposal | Tier | Recommended action |
+|-----:|----|----------|------|--------------------|
+| 1 | N1 | UTC cron drift: market_open skips every day. **Still unfixed** | 🔴 STRONG | Decide before Mon Dec-28: re-schedule with `CRON_TZ=America/New_York`, or pause entries on purpose |
+| 2 | M5 | Universe ADV filter on IEX | 🔴 STRONG | `iex` → `sip` |
+| 3 | S9 | 11%→20% in 3 routine files | 🔴 STRONG | Human edit |
+| 4 | N3 | Silent pre_market runs | 🔴 STRONG | Read the Dec-16 session; harden exits |
+| 5 | M6 | portfolio.md archive (602KB) | 🔴 STRONG | Human sign-off |
+| 6 | K1 | pending_review backlog | 🔴 STRONG | Triage; clear JBL/DKS/FIVE |
+| 7 | S8 | Micro-gates / defer-count→drop | 🔴 STRONG | After N1 |
+| 8 | M7 | Cash-drag / core sleeve | 🔴 STRONG (near neutral) | Commission backtest |
+| 9 | S7 | Harden compute_pead_health.py | 🔴 STRONG | Commit retry/alert |
+| 10 | S2 | CHRONIC_WATCH | 🔴 STRONG | Implement |
+| 11 | S1 | ELEVATED_BAR threshold −1.0% | 🔴 → ⚪ **NOT SUPPORTED** | **Do not apply. Keep 0.0** |
+| 12–13 | M8, M9 | 200MA series mismatch; midday fallback | 🟡 NEW | Wait |
+| 14–18 | N2, M1–M4 | | 🟡 | Unchanged |
+| — | W1, S3-V1, S3-V2 | | ⚪ | No action |
+
+*Recommendations only. This routine did not edit `memory/strategy.md`, any live routine file, any script, or any scheduled task.*
