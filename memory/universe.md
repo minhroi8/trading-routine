@@ -1,8 +1,8 @@
 ---
-screened_on: 2026-12-20
-expires_on: 2026-12-27
-total_passed: 283
-total_rejected: 1217
+screened_on: 2026-12-27
+expires_on: 2027-01-03
+total_passed: 262
+total_rejected: 1267
 universe_scope: S&P 1500 (S&P 500 + S&P 400 + S&P 600)
 source_500: https://en.wikipedia.org/wiki/List_of_S%26P_500_companies
 source_400: https://en.wikipedia.org/wiki/List_of_S%26P_400_companies
@@ -33,286 +33,265 @@ Pre-computed list of tickers that pass `memory/strategy.md` universe filters:
 
 | ticker | last_price | avg_dollar_volume_20d | sector | cap_tier | earnings_date_next | screened_on |
 |--------|------------|-----------------------|--------|----------|--------------------|-------------|
-| A | $184.81 | $24,351,287 | Health Care | large | unknown | 2026-12-20 |
-| AAL | $12.34 | $30,702,647 | Industrials | mid | unknown | 2026-12-20 |
-| AAPL | $337.98 | $502,983,896 | Information Technology | large | unknown | 2026-12-20 |
-| ABBV | $285.13 | $77,948,930 | Health Care | large | unknown | 2026-12-20 |
-| ABNB | $184.37 | $41,086,580 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| ABT | $104.91 | $42,484,976 | Health Care | large | unknown | 2026-12-20 |
-| ACN | $222.09 | $69,084,686 | Information Technology | large | unknown | 2026-12-20 |
-| ADBE | $205.14 | $44,594,523 | Information Technology | large | unknown | 2026-12-20 |
-| ADI | $367.16 | $70,793,181 | Information Technology | large | unknown | 2026-12-20 |
-| ADP | $311.05 | $26,836,810 | Industrials | large | unknown | 2026-12-20 |
-| ADSK | $222.77 | $26,098,081 | Information Technology | large | unknown | 2026-12-20 |
-| AJG | $280.51 | $25,398,612 | Financials | large | unknown | 2026-12-20 |
-| AKAM | $119.21 | $30,170,691 | Information Technology | large | unknown | 2026-12-20 |
-| ALL | $256.39 | $25,271,940 | Financials | large | unknown | 2026-12-20 |
-| AMAT | $328.21 | $91,952,990 | Information Technology | large | unknown | 2026-12-20 |
-| AMD | $512.88 | $367,559,316 | Information Technology | large | unknown | 2026-12-20 |
-| AMGN | $475.34 | $44,561,528 | Health Care | large | unknown | 2026-12-20 |
-| AMT | $198.26 | $28,250,001 | Real Estate | large | unknown | 2026-12-20 |
-| AMZN | $264.68 | $406,322,987 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| ANET | $226.23 | $79,736,539 | Information Technology | large | unknown | 2026-12-20 |
-| AON | $320.10 | $22,245,464 | Financials | large | unknown | 2026-12-20 |
-| APH | $78.63 | $81,196,264 | Information Technology | large | unknown | 2026-12-20 |
-| APO | $114.15 | $24,578,174 | Financials | large | unknown | 2026-12-20 |
-| APP | $491.78 | $88,037,081 | Communication Services | large | unknown | 2026-12-20 |
-| ATI | $212.24 | $22,978,801 | Industrials | mid | unknown | 2026-12-20 |
-| AVGO | $391.28 | $378,187,737 | Information Technology | large | unknown | 2026-12-20 |
-| AXON | $441.13 | $33,883,070 | Industrials | large | unknown | 2026-12-20 |
-| AXP | $302.11 | $36,319,712 | Financials | large | unknown | 2026-12-20 |
-| AZO | $2931.52 | $47,731,339 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| BA | $156.35 | $49,788,147 | Industrials | large | unknown | 2026-12-20 |
-| BAC | $46.57 | $148,565,760 | Financials | large | unknown | 2026-12-20 |
-| BBY | $95.92 | $20,203,932 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| BDX | $207.97 | $22,195,212 | Health Care | large | unknown | 2026-12-20 |
-| BIIB | $298.61 | $24,577,750 | Health Care | large | unknown | 2026-12-20 |
-| BKNG | $153.19 | $46,138,800 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| BKR | $47.26 | $20,880,124 | Energy | large | unknown | 2026-12-20 |
-| BLK | $1106.90 | $41,762,901 | Financials | large | unknown | 2026-12-20 |
-| BMY | $55.00 | $39,686,397 | Health Care | large | unknown | 2026-12-20 |
-| BRK.B | $576.71 | $85,459,412 | Financials | large | unknown | 2026-12-20 |
-| BSX | $45.03 | $53,593,828 | Health Care | large | unknown | 2026-12-20 |
-| BURL | $225.65 | $23,603,821 | Consumer Discretionary | mid | unknown | 2026-12-20 |
-| BX | $113.69 | $24,183,615 | Financials | large | unknown | 2026-12-20 |
-| C | $110.52 | $61,697,822 | Financials | large | unknown | 2026-12-20 |
-| CAH | $268.25 | $27,711,977 | Health Care | large | unknown | 2026-12-20 |
-| CARR | $49.21 | $24,564,452 | Industrials | large | unknown | 2026-12-20 |
-| CASY | $776.20 | $22,060,304 | Consumer Staples | large | unknown | 2026-12-20 |
-| CAT | $571.76 | $80,311,124 | Industrials | large | unknown | 2026-12-20 |
-| CB | $354.62 | $33,728,073 | Financials | large | unknown | 2026-12-20 |
-| CCL | $31.25 | $37,177,511 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| CDE | $12.62 | $24,023,737 | Materials | mid | unknown | 2026-12-20 |
-| CDNS | $324.20 | $36,173,305 | Information Technology | large | unknown | 2026-12-20 |
-| CEG | $273.71 | $48,246,408 | Utilities | large | unknown | 2026-12-20 |
-| CFG | $54.72 | $25,979,233 | Financials | large | unknown | 2026-12-20 |
-| CHTR | $184.03 | $25,679,076 | Communication Services | large | unknown | 2026-12-20 |
-| CI | $254.92 | $24,943,402 | Health Care | large | unknown | 2026-12-20 |
-| CIEN | $293.34 | $42,963,668 | Information Technology | large | unknown | 2026-12-20 |
-| CL | $95.21 | $26,112,025 | Consumer Staples | large | unknown | 2026-12-20 |
-| CMCSA | $26.62 | $53,769,484 | Communication Services | large | unknown | 2026-12-20 |
-| CME | $312.29 | $32,886,498 | Financials | large | unknown | 2026-12-20 |
-| CMG | $35.73 | $44,737,883 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| CMI | $433.36 | $31,148,431 | Industrials | large | unknown | 2026-12-20 |
-| COF | $170.91 | $38,017,293 | Financials | large | unknown | 2026-12-20 |
-| COHR | $293.31 | $80,077,190 | Information Technology | large | unknown | 2026-12-20 |
-| COIN | $93.67 | $34,559,542 | Financials | large | unknown | 2026-12-20 |
-| COP | $129.83 | $38,103,560 | Energy | large | unknown | 2026-12-20 |
-| COR | $352.01 | $23,909,207 | Health Care | large | unknown | 2026-12-20 |
-| COST | $1040.70 | $101,683,565 | Consumer Staples | large | unknown | 2026-12-20 |
-| CPAY | $471.28 | $22,734,807 | Financials | large | unknown | 2026-12-20 |
-| CPRT | $32.29 | $27,497,123 | Industrials | large | unknown | 2026-12-20 |
-| CRH | $85.85 | $23,228,764 | Materials | large | unknown | 2026-12-20 |
-| CRL | $345.58 | $20,370,284 | Health Care | large | unknown | 2026-12-20 |
-| CRM | $157.72 | $70,245,670 | Information Technology | large | unknown | 2026-12-20 |
-| CRWD | $255.07 | $114,804,504 | Information Technology | large | unknown | 2026-12-20 |
-| CSCO | $130.98 | $131,543,611 | Information Technology | large | unknown | 2026-12-20 |
-| CSX | $48.12 | $37,869,195 | Industrials | large | unknown | 2026-12-20 |
-| CTAS | $224.45 | $37,334,316 | Industrials | large | unknown | 2026-12-20 |
-| CVNA | $79.69 | $45,210,904 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| CVS | $79.03 | $69,795,707 | Health Care | large | unknown | 2026-12-20 |
-| CVX | $200.66 | $46,858,432 | Energy | large | unknown | 2026-12-20 |
-| D | $65.39 | $25,526,796 | Utilities | large | unknown | 2026-12-20 |
-| DAL | $81.64 | $20,629,640 | Industrials | large | unknown | 2026-12-20 |
-| DASH | $171.63 | $43,814,978 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| DDOG | $203.17 | $51,889,439 | Information Technology | large | unknown | 2026-12-20 |
-| DE | $623.45 | $54,329,870 | Industrials | large | unknown | 2026-12-20 |
-| DELL | $354.58 | $112,472,447 | Information Technology | large | unknown | 2026-12-20 |
-| DG | $141.25 | $22,605,191 | Consumer Staples | large | unknown | 2026-12-20 |
-| DHR | $233.21 | $35,742,512 | Health Care | large | unknown | 2026-12-20 |
-| DIS | $129.12 | $81,727,459 | Communication Services | large | unknown | 2026-12-20 |
-| DKS | $131.74 | $21,128,964 | Consumer Discretionary | mid | unknown | 2026-12-20 |
-| DLR | $172.85 | $20,537,310 | Real Estate | large | unknown | 2026-12-20 |
-| DLTR | $151.18 | $21,029,998 | Consumer Staples | large | unknown | 2026-12-20 |
-| DUK | $125.49 | $30,316,350 | Utilities | large | unknown | 2026-12-20 |
-| DVN | $40.94 | $42,542,409 | Energy | large | unknown | 2026-12-20 |
-| DXCM | $79.15 | $23,740,585 | Health Care | large | unknown | 2026-12-20 |
-| EBAY | $101.09 | $33,427,115 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| EL | $107.65 | $23,929,764 | Consumer Staples | large | unknown | 2026-12-20 |
-| ELV | $370.91 | $32,416,428 | Health Care | large | unknown | 2026-12-20 |
-| EMR | $162.53 | $35,504,835 | Industrials | large | unknown | 2026-12-20 |
-| ENTG | $159.92 | $20,780,191 | Information Technology | mid | unknown | 2026-12-20 |
-| EOG | $141.47 | $32,421,580 | Energy | large | unknown | 2026-12-20 |
-| EQIX | $1054.43 | $33,063,626 | Real Estate | large | unknown | 2026-12-20 |
-| EQT | $46.92 | $33,568,602 | Energy | large | unknown | 2026-12-20 |
-| ETN | $335.42 | $52,657,725 | Industrials | large | unknown | 2026-12-20 |
-| EXC | $43.43 | $24,789,748 | Utilities | large | unknown | 2026-12-20 |
-| F | $11.86 | $29,217,224 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| FANG | $169.79 | $39,551,349 | Energy | large | unknown | 2026-12-20 |
-| FAST | $52.18 | $21,744,529 | Industrials | large | unknown | 2026-12-20 |
-| FCX | $50.89 | $41,673,398 | Materials | large | unknown | 2026-12-20 |
-| FFIV | $454.23 | $37,669,310 | Information Technology | large | unknown | 2026-12-20 |
-| FICO | $632.60 | $21,214,614 | Information Technology | large | unknown | 2026-12-20 |
-| FITB | $46.54 | $30,866,352 | Financials | large | unknown | 2026-12-20 |
-| FIVE | $194.90 | $21,045,922 | Consumer Discretionary | mid | unknown | 2026-12-20 |
-| FIX | $1217.57 | $29,371,262 | Industrials | large | unknown | 2026-12-20 |
-| FLEX | $88.81 | $21,135,225 | Information Technology | large | unknown | 2026-12-20 |
-| FN | $387.69 | $22,419,145 | Information Technology | mid | unknown | 2026-12-20 |
-| FTNT | $189.82 | $46,633,739 | Information Technology | large | unknown | 2026-12-20 |
-| GE | $339.36 | $66,100,790 | Industrials | large | unknown | 2026-12-20 |
-| GEV | $818.28 | $127,354,256 | Industrials | large | unknown | 2026-12-20 |
-| GILD | $156.52 | $47,265,145 | Health Care | large | unknown | 2026-12-20 |
-| GIS | $29.95 | $20,332,943 | Consumer Staples | large | unknown | 2026-12-20 |
-| GLW | $111.64 | $37,988,910 | Information Technology | large | unknown | 2026-12-20 |
-| GM | $85.09 | $28,646,887 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| GOOG | $278.68 | $200,559,919 | Communication Services | large | unknown | 2026-12-20 |
-| GOOGL | $282.45 | $328,661,756 | Communication Services | large | unknown | 2026-12-20 |
-| GS | $823.73 | $103,539,068 | Financials | large | unknown | 2026-12-20 |
-| HAL | $29.42 | $21,744,821 | Energy | large | unknown | 2026-12-20 |
-| HBAN | $13.24 | $27,459,182 | Financials | large | unknown | 2026-12-20 |
-| HCA | $490.39 | $33,630,533 | Health Care | large | unknown | 2026-12-20 |
-| HD | $332.26 | $58,620,705 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| HLT | $350.44 | $36,425,934 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| HON | $227.41 | $28,906,456 | Industrials | large | unknown | 2026-12-20 |
-| HOOD | $73.16 | $48,701,437 | Financials | large | unknown | 2026-12-20 |
-| HPE | $48.32 | $42,324,764 | Information Technology | large | unknown | 2026-12-20 |
-| HPQ | $29.86 | $29,495,686 | Information Technology | large | unknown | 2026-12-20 |
-| HSY | $168.83 | $25,411,057 | Consumer Staples | large | unknown | 2026-12-20 |
-| HUM | $431.64 | $34,218,356 | Health Care | large | unknown | 2026-12-20 |
-| HWM | $240.69 | $31,413,220 | Industrials | large | unknown | 2026-12-20 |
-| IBKR | $81.39 | $20,527,544 | Financials | large | unknown | 2026-12-20 |
-| IBM | $277.32 | $68,094,193 | Information Technology | large | unknown | 2026-12-20 |
-| ICE | $176.37 | $46,373,968 | Financials | large | unknown | 2026-12-20 |
-| INTC | $58.86 | $197,542,148 | Information Technology | large | unknown | 2026-12-20 |
-| INTU | $277.75 | $54,623,373 | Information Technology | large | unknown | 2026-12-20 |
-| IQV | $268.84 | $22,208,518 | Health Care | large | unknown | 2026-12-20 |
-| ISRG | $417.49 | $45,616,447 | Health Care | large | unknown | 2026-12-20 |
-| JBL | $313.15 | $23,815,868 | Information Technology | large | unknown | 2026-12-20 |
-| JCI | $142.45 | $33,348,687 | Industrials | large | unknown | 2026-12-20 |
-| JNJ | $254.08 | $83,332,983 | Health Care | large | unknown | 2026-12-20 |
-| JPM | $304.19 | $90,071,756 | Financials | large | unknown | 2026-12-20 |
-| KDP | $33.34 | $39,250,909 | Consumer Staples | large | unknown | 2026-12-20 |
-| KEY | $17.91 | $21,787,056 | Financials | large | unknown | 2026-12-20 |
-| KEYS | $332.74 | $22,987,867 | Information Technology | large | unknown | 2026-12-20 |
-| KHC | $23.51 | $24,467,593 | Consumer Staples | large | unknown | 2026-12-20 |
-| KKR | $92.22 | $22,720,761 | Financials | large | unknown | 2026-12-20 |
-| KLAC | $152.81 | $74,111,231 | Information Technology | large | unknown | 2026-12-20 |
-| KMB | $102.79 | $30,129,965 | Consumer Staples | large | unknown | 2026-12-20 |
-| KMI | $32.53 | $28,172,919 | Energy | large | unknown | 2026-12-20 |
-| KO | $93.39 | $98,121,532 | Consumer Staples | large | unknown | 2026-12-20 |
-| KR | $68.76 | $22,434,666 | Consumer Staples | large | unknown | 2026-12-20 |
-| LII | $345.87 | $21,638,456 | Industrials | large | unknown | 2026-12-20 |
-| LIN | $494.09 | $48,733,956 | Materials | large | unknown | 2026-12-20 |
-| LITE | $691.38 | $80,792,397 | Information Technology | large | unknown | 2026-12-20 |
-| LLY | $1316.21 | $156,006,080 | Health Care | large | unknown | 2026-12-20 |
-| LMT | $601.14 | $26,176,528 | Industrials | large | unknown | 2026-12-20 |
-| LOW | $218.13 | $33,465,957 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| LRCX | $197.17 | $97,352,605 | Information Technology | large | unknown | 2026-12-20 |
-| LSCC | $185.12 | $47,324,412 | Information Technology | mid | unknown | 2026-12-20 |
-| LYV | $190.39 | $28,891,171 | Communication Services | large | unknown | 2026-12-20 |
-| MA | $655.04 | $104,956,622 | Financials | large | unknown | 2026-12-20 |
-| MAR | $402.92 | $31,966,819 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| MCD | $282.58 | $44,326,910 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| MCHP | $64.53 | $37,723,196 | Information Technology | large | unknown | 2026-12-20 |
-| MCK | $1059.32 | $36,848,638 | Health Care | large | unknown | 2026-12-20 |
-| MDLZ | $63.11 | $40,937,843 | Consumer Staples | large | unknown | 2026-12-20 |
-| MDT | $93.18 | $56,469,891 | Health Care | large | unknown | 2026-12-20 |
-| META | $712.45 | $389,895,998 | Communication Services | large | unknown | 2026-12-20 |
-| MLM | $545.70 | $36,127,147 | Materials | large | unknown | 2026-12-20 |
-| MMM | $185.44 | $29,316,046 | Industrials | large | unknown | 2026-12-20 |
-| MNST | $44.31 | $30,676,958 | Consumer Staples | large | unknown | 2026-12-20 |
-| MO | $76.39 | $27,622,821 | Consumer Staples | large | unknown | 2026-12-20 |
-| MPC | $359.77 | $42,328,194 | Energy | large | unknown | 2026-12-20 |
-| MPWR | $1537.01 | $42,632,213 | Information Technology | large | unknown | 2026-12-20 |
-| MRK | $136.12 | $64,308,631 | Health Care | large | unknown | 2026-12-20 |
-| MRNA | $240.66 | $76,036,771 | Health Care | large | unknown | 2026-12-20 |
-| MRSH | $207.49 | $28,642,985 | Financials | large | unknown | 2026-12-20 |
-| MRVL | $175.28 | $129,135,392 | Information Technology | large | unknown | 2026-12-20 |
-| MS | $168.25 | $71,553,403 | Financials | large | unknown | 2026-12-20 |
-| MSCI | $636.25 | $20,190,577 | Financials | large | unknown | 2026-12-20 |
-| MSFT | $452.37 | $448,975,110 | Information Technology | large | unknown | 2026-12-20 |
-| MSI | $558.51 | $36,346,655 | Information Technology | large | unknown | 2026-12-20 |
-| MU | $806.55 | $579,188,632 | Information Technology | large | unknown | 2026-12-20 |
-| NEE | $82.25 | $52,766,835 | Utilities | large | unknown | 2026-12-20 |
-| NEM | $106.15 | $31,330,293 | Materials | large | unknown | 2026-12-20 |
-| NFLX | $61.55 | $152,617,251 | Communication Services | large | unknown | 2026-12-20 |
-| NKE | $31.76 | $49,238,851 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| NOC | $560.85 | $22,221,080 | Industrials | large | unknown | 2026-12-20 |
-| NOW | $79.49 | $65,059,206 | Information Technology | large | unknown | 2026-12-20 |
-| NTAP | $198.14 | $20,631,782 | Information Technology | large | unknown | 2026-12-20 |
-| NVDA | $141.34 | $1,179,599,847 | Information Technology | large | unknown | 2026-12-20 |
-| NVT | $120.67 | $22,530,379 | Industrials | mid | unknown | 2026-12-20 |
-| NXPI | $273.54 | $53,258,920 | Information Technology | large | unknown | 2026-12-20 |
-| O | $58.15 | $22,409,580 | Real Estate | large | unknown | 2026-12-20 |
-| ON | $71.82 | $27,925,748 | Information Technology | large | unknown | 2026-12-20 |
-| ORCL | $120.50 | $126,631,641 | Information Technology | large | unknown | 2026-12-20 |
-| ORLY | $86.24 | $30,248,872 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| OXY | $50.13 | $26,830,037 | Energy | large | unknown | 2026-12-20 |
-| PANW | $487.33 | $144,011,986 | Information Technology | large | unknown | 2026-12-20 |
-| PCG | $14.72 | $24,722,687 | Utilities | large | unknown | 2026-12-20 |
-| PEP | $139.39 | $46,265,321 | Consumer Staples | large | unknown | 2026-12-20 |
-| PFE | $25.82 | $60,349,636 | Health Care | large | unknown | 2026-12-20 |
-| PG | $174.31 | $69,570,095 | Consumer Staples | large | unknown | 2026-12-20 |
-| PGR | $226.19 | $32,692,197 | Financials | large | unknown | 2026-12-20 |
-| PH | $939.28 | $30,504,915 | Industrials | large | unknown | 2026-12-20 |
-| PINS | $19.78 | $20,465,355 | Communication Services | mid | unknown | 2026-12-20 |
-| PLTR | $204.31 | $107,184,106 | Information Technology | large | unknown | 2026-12-20 |
-| PM | $180.96 | $68,880,176 | Consumer Staples | large | unknown | 2026-12-20 |
-| PSX | $246.41 | $36,741,723 | Energy | large | unknown | 2026-12-20 |
-| PWR | $658.11 | $66,161,955 | Industrials | large | unknown | 2026-12-20 |
-| PYPL | $55.36 | $21,546,071 | Financials | large | unknown | 2026-12-20 |
-| QCOM | $168.84 | $61,738,587 | Information Technology | large | unknown | 2026-12-20 |
-| RCL | $325.17 | $31,934,819 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| REGN | $1029.95 | $40,132,587 | Health Care | large | unknown | 2026-12-20 |
-| RF | $24.14 | $20,399,202 | Financials | large | unknown | 2026-12-20 |
-| ROIV | $41.68 | $20,380,511 | Health Care | mid | unknown | 2026-12-20 |
-| ROK | $398.34 | $24,311,149 | Industrials | large | unknown | 2026-12-20 |
-| ROST | $199.21 | $39,835,526 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| RTX | $201.69 | $29,831,878 | Industrials | large | unknown | 2026-12-20 |
-| SBUX | $104.87 | $40,612,443 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| SCHW | $92.79 | $49,017,193 | Financials | large | unknown | 2026-12-20 |
-| SHW | $340.79 | $27,136,257 | Materials | large | unknown | 2026-12-20 |
-| SLB | $44.83 | $39,435,010 | Energy | large | unknown | 2026-12-20 |
-| SMCI | $26.08 | $39,159,643 | Information Technology | large | unknown | 2026-12-20 |
-| SNDK | $92.32 | $216,113,958 | Information Technology | large | unknown | 2026-12-20 |
-| SNPS | $480.95 | $51,016,691 | Information Technology | large | unknown | 2026-12-20 |
-| SO | $91.79 | $26,320,279 | Utilities | large | unknown | 2026-12-20 |
-| SPGI | $461.32 | $37,182,471 | Financials | large | unknown | 2026-12-20 |
-| SRE | $78.02 | $21,951,660 | Utilities | large | unknown | 2026-12-20 |
-| STX | $613.63 | $98,955,172 | Information Technology | large | unknown | 2026-12-20 |
-| SYK | $290.23 | $41,666,181 | Health Care | large | unknown | 2026-12-20 |
-| T | $23.60 | $54,168,610 | Communication Services | large | unknown | 2026-12-20 |
-| TDG | $1268.33 | $30,117,215 | Industrials | large | unknown | 2026-12-20 |
-| TEL | $214.58 | $23,959,627 | Information Technology | large | unknown | 2026-12-20 |
-| TER | $245.57 | $30,923,933 | Information Technology | large | unknown | 2026-12-20 |
-| TFC | $42.11 | $24,882,315 | Financials | large | unknown | 2026-12-20 |
-| TGT | $166.80 | $31,209,028 | Consumer Staples | large | unknown | 2026-12-20 |
-| TJX | $140.00 | $62,590,125 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| TLN | $409.28 | $23,637,071 | Utilities | mid | unknown | 2026-12-20 |
-| TMO | $712.35 | $66,437,039 | Health Care | large | unknown | 2026-12-20 |
-| TMUS | $164.96 | $33,525,872 | Communication Services | large | unknown | 2026-12-20 |
-| TRGP | $305.72 | $24,864,085 | Energy | large | unknown | 2026-12-20 |
-| TRV | $380.32 | $23,027,430 | Financials | large | unknown | 2026-12-20 |
-| TSCO | $35.46 | $26,163,028 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| TSLA | $393.46 | $344,823,963 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| TT | $396.41 | $36,813,572 | Industrials | large | unknown | 2026-12-20 |
-| TTWO | $210.10 | $41,064,315 | Communication Services | large | unknown | 2026-12-20 |
-| TXN | $299.92 | $81,497,292 | Information Technology | large | unknown | 2026-12-20 |
-| UAL | $106.83 | $21,231,676 | Industrials | large | unknown | 2026-12-20 |
-| UBER | $59.82 | $66,432,310 | Industrials | large | unknown | 2026-12-20 |
-| ULTA | $635.76 | $27,198,552 | Consumer Discretionary | large | unknown | 2026-12-20 |
-| UNH | $347.29 | $112,425,238 | Health Care | large | unknown | 2026-12-20 |
-| UNP | $281.68 | $50,809,176 | Industrials | large | unknown | 2026-12-20 |
-| UPS | $109.93 | $32,434,367 | Industrials | large | unknown | 2026-12-20 |
-| URI | $1103.50 | $47,154,116 | Industrials | large | unknown | 2026-12-20 |
-| USB | $52.40 | $32,719,531 | Financials | large | unknown | 2026-12-20 |
-| V | $428.13 | $129,829,974 | Financials | large | unknown | 2026-12-20 |
-| VEEV | $270.39 | $22,125,428 | Health Care | large | unknown | 2026-12-20 |
-| VLO | $357.31 | $40,142,811 | Energy | large | unknown | 2026-12-20 |
-| VMC | $276.37 | $22,739,814 | Materials | large | unknown | 2026-12-20 |
-| VRT | $191.80 | $53,317,622 | Industrials | large | unknown | 2026-12-20 |
-| VRTX | $524.79 | $37,257,713 | Health Care | large | unknown | 2026-12-20 |
-| VST | $139.84 | $29,394,298 | Utilities | large | unknown | 2026-12-20 |
-| VZ | $50.04 | $61,542,574 | Communication Services | large | unknown | 2026-12-20 |
-| WAT | $483.28 | $30,058,775 | Health Care | large | unknown | 2026-12-20 |
-| WDAY | $164.03 | $22,819,070 | Information Technology | large | unknown | 2026-12-20 |
-| WDC | $365.18 | $88,759,234 | Information Technology | large | unknown | 2026-12-20 |
-| WELL | $253.46 | $37,666,280 | Real Estate | large | unknown | 2026-12-20 |
-| WFC | $78.41 | $48,296,864 | Financials | large | unknown | 2026-12-20 |
-| WM | $236.37 | $24,344,323 | Industrials | large | unknown | 2026-12-20 |
-| WMB | $72.11 | $31,364,343 | Energy | large | unknown | 2026-12-20 |
-| WMT | $121.76 | $119,422,814 | Consumer Staples | large | unknown | 2026-12-20 |
-| XEL | $77.99 | $70,780,419 | Utilities | large | unknown | 2026-12-20 |
-| XOM | $154.22 | $77,845,822 | Energy | large | unknown | 2026-12-20 |
-| XYZ | $73.83 | $22,436,708 | Financials | large | unknown | 2026-12-20 |
-| ZTS | $80.37 | $20,049,930 | Health Care | large | unknown | 2026-12-20 |
+| AAL | $12.31 | 27,271,080 | Industrials | mid | unknown | 2026-12-27 |
+| AAPL | $345.83 | 427,916,430 | Information Technology | large | unknown | 2026-12-27 |
+| ABBV | $292.70 | 61,032,186 | Health Care | large | unknown | 2026-12-27 |
+| ABNB | $184.54 | 38,244,749 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| ABT | $108.08 | 40,224,738 | Health Care | large | unknown | 2026-12-27 |
+| ACN | $225.38 | 66,619,132 | Information Technology | large | unknown | 2026-12-27 |
+| ADBE | $209.43 | 43,240,472 | Information Technology | large | unknown | 2026-12-27 |
+| ADI | $359.32 | 51,274,740 | Information Technology | large | unknown | 2026-12-27 |
+| ADP | $317.56 | 26,533,781 | Industrials | large | unknown | 2026-12-27 |
+| ADSK | $218.76 | 21,677,150 | Information Technology | large | unknown | 2026-12-27 |
+| AKAM | $118.53 | 29,913,173 | Information Technology | large | unknown | 2026-12-27 |
+| ALL | $264.28 | 23,396,711 | Unknown | large | unknown | 2026-12-27 |
+| AMAT | $297.61 | 76,084,885 | Information Technology | large | unknown | 2026-12-27 |
+| AMD | $481.58 | 282,006,245 | Information Technology | large | unknown | 2026-12-27 |
+| AMGN | $476.40 | 38,473,289 | Health Care | large | unknown | 2026-12-27 |
+| AMT | $204.01 | 30,209,404 | Real Estate | large | unknown | 2026-12-27 |
+| AMZN | $274.28 | 323,910,884 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| ANET | $234.60 | 80,379,015 | Information Technology | large | unknown | 2026-12-27 |
+| AON | $328.94 | 20,637,125 | Financials | large | unknown | 2026-12-27 |
+| APH | $78.44 | 68,760,082 | Information Technology | large | unknown | 2026-12-27 |
+| APO | $116.67 | 22,230,930 | Financials | large | unknown | 2026-12-27 |
+| APP | $505.97 | 86,092,839 | Unknown | large | unknown | 2026-12-27 |
+| ATI | $224.46 | 21,824,350 | Materials | mid | unknown | 2026-12-27 |
+| AVGO | $398.42 | 333,322,427 | Information Technology | large | unknown | 2026-12-27 |
+| AXON | $440.14 | 31,332,037 | Industrials | large | unknown | 2026-12-27 |
+| AXP | $306.50 | 32,423,080 | Unknown | large | unknown | 2026-12-27 |
+| AZO | $3054.55 | 43,993,118 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| BA | $162.10 | 48,014,080 | Industrials | large | unknown | 2026-12-27 |
+| BAC | $47.47 | 132,202,927 | Financials | large | unknown | 2026-12-27 |
+| BE | $212.48 | 76,242,599 | Unknown | large | unknown | 2026-12-27 |
+| BIIB | $304.38 | 22,913,699 | Unknown | large | unknown | 2026-12-27 |
+| BKNG | $153.00 | 44,977,086 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| BLK | $1142.15 | 40,387,697 | Unknown | large | unknown | 2026-12-27 |
+| BMY | $56.55 | 38,059,450 | Health Care | large | unknown | 2026-12-27 |
+| BRK.B | $588.20 | 79,445,016 | Financials | large | unknown | 2026-12-27 |
+| BSX | $47.07 | 47,826,147 | Health Care | large | unknown | 2026-12-27 |
+| BX | $115.59 | 21,344,521 | Financials | large | unknown | 2026-12-27 |
+| C | $112.27 | 56,937,040 | Financials | large | unknown | 2026-12-27 |
+| CAH | $278.79 | 25,612,670 | Unknown | large | unknown | 2026-12-27 |
+| CARR | $50.99 | 23,791,027 | Unknown | large | unknown | 2026-12-27 |
+| CAT | $588.24 | 68,219,144 | Industrials | large | unknown | 2026-12-27 |
+| CB | $362.73 | 29,181,867 | Financials | large | unknown | 2026-12-27 |
+| CCL | $30.51 | 36,392,118 | Unknown | large | unknown | 2026-12-27 |
+| CDE | $12.44 | 21,958,616 | Unknown | mid | unknown | 2026-12-27 |
+| CDNS | $279.51 | 36,685,288 | Unknown | large | unknown | 2026-12-27 |
+| CEG | $280.66 | 44,839,546 | Unknown | large | unknown | 2026-12-27 |
+| CFG | $55.94 | 24,839,287 | Financials | large | unknown | 2026-12-27 |
+| CHTR | $184.56 | 24,066,933 | Unknown | large | unknown | 2026-12-27 |
+| CHWY | $26.86 | 20,023,249 | Unknown | mid | unknown | 2026-12-27 |
+| CI | $264.71 | 22,670,322 | Health Care | large | unknown | 2026-12-27 |
+| CIEN | $267.58 | 38,003,747 | Unknown | large | unknown | 2026-12-27 |
+| CL | $96.34 | 23,539,088 | Consumer Staples | large | unknown | 2026-12-27 |
+| CMCSA | $27.36 | 49,894,584 | Unknown | large | unknown | 2026-12-27 |
+| CME | $322.16 | 28,907,330 | Financials | large | unknown | 2026-12-27 |
+| CMG | $37.22 | 40,470,393 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| CMI | $456.42 | 26,083,280 | Industrials | large | unknown | 2026-12-27 |
+| COF | $171.83 | 36,491,854 | Financials | large | unknown | 2026-12-27 |
+| COHR | $257.38 | 74,219,210 | Unknown | large | unknown | 2026-12-27 |
+| COIN | $101.67 | 31,873,619 | Unknown | large | unknown | 2026-12-27 |
+| COP | $136.25 | 38,810,540 | Energy | large | unknown | 2026-12-27 |
+| COR | $363.30 | 22,019,416 | Unknown | large | unknown | 2026-12-27 |
+| COST | $1052.13 | 90,035,936 | Consumer Staples | large | unknown | 2026-12-27 |
+| CPAY | $470.71 | 21,349,325 | Unknown | large | unknown | 2026-12-27 |
+| CPRT | $34.16 | 27,138,194 | Industrials | large | unknown | 2026-12-27 |
+| CRH | $88.44 | 20,107,403 | Unknown | large | unknown | 2026-12-27 |
+| CRM | $156.60 | 67,185,168 | Information Technology | large | unknown | 2026-12-27 |
+| CRWD | $259.54 | 85,875,358 | Information Technology | large | unknown | 2026-12-27 |
+| CSCO | $133.19 | 132,258,300 | Information Technology | large | unknown | 2026-12-27 |
+| CSX | $49.53 | 33,520,637 | Industrials | large | unknown | 2026-12-27 |
+| CTAS | $228.26 | 29,894,530 | Industrials | large | unknown | 2026-12-27 |
+| CVNA | $80.67 | 38,656,582 | Unknown | large | unknown | 2026-12-27 |
+| CVS | $80.42 | 60,850,056 | Health Care | large | unknown | 2026-12-27 |
+| CVX | $209.78 | 43,029,243 | Energy | large | unknown | 2026-12-27 |
+| D | $67.00 | 23,205,579 | Utilities | large | unknown | 2026-12-27 |
+| DAL | $84.33 | 21,273,618 | Industrials | large | unknown | 2026-12-27 |
+| DASH | $177.26 | 35,582,061 | Unknown | large | unknown | 2026-12-27 |
+| DDOG | $196.83 | 49,170,152 | Unknown | large | unknown | 2026-12-27 |
+| DE | $641.26 | 41,751,318 | Industrials | large | unknown | 2026-12-27 |
+| DELL | $369.38 | 83,711,288 | Information Technology | large | unknown | 2026-12-27 |
+| DG | $139.51 | 20,586,694 | Consumer Staples | large | unknown | 2026-12-27 |
+| DHR | $239.45 | 32,546,169 | Health Care | large | unknown | 2026-12-27 |
+| DIS | $136.22 | 76,176,372 | Communication Services | large | unknown | 2026-12-27 |
+| DUK | $129.20 | 27,782,282 | Utilities | large | unknown | 2026-12-27 |
+| DVN | $43.60 | 37,143,309 | Energy | large | unknown | 2026-12-27 |
+| DXCM | $81.64 | 23,339,647 | Health Care | large | unknown | 2026-12-27 |
+| EBAY | $98.52 | 31,421,442 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| EL | $104.08 | 22,336,875 | Consumer Staples | large | unknown | 2026-12-27 |
+| ELV | $387.53 | 29,474,893 | Unknown | large | unknown | 2026-12-27 |
+| EMR | $164.35 | 32,553,820 | Industrials | large | unknown | 2026-12-27 |
+| EOG | $147.79 | 28,094,511 | Energy | large | unknown | 2026-12-27 |
+| EQIX | $1072.73 | 28,770,801 | Real Estate | large | unknown | 2026-12-27 |
+| EQT | $48.76 | 31,630,580 | Unknown | large | unknown | 2026-12-27 |
+| ETN | $335.00 | 43,387,091 | Industrials | large | unknown | 2026-12-27 |
+| EXC | $44.04 | 20,976,169 | Utilities | large | unknown | 2026-12-27 |
+| F | $12.76 | 28,450,554 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| FANG | $174.98 | 32,430,778 | Unknown | large | unknown | 2026-12-27 |
+| FCX | $51.20 | 33,060,806 | Materials | large | unknown | 2026-12-27 |
+| FFIV | $450.03 | 40,168,791 | Information Technology | large | unknown | 2026-12-27 |
+| FITB | $47.31 | 26,503,418 | Financials | large | unknown | 2026-12-27 |
+| FIVE | $171.25 | 21,908,130 | Unknown | mid | unknown | 2026-12-27 |
+| FIX | $1192.23 | 23,062,548 | Unknown | large | unknown | 2026-12-27 |
+| FLEX | $85.37 | 28,798,968 | Unknown | large | unknown | 2026-12-27 |
+| FN | $348.73 | 20,119,819 | Unknown | mid | unknown | 2026-12-27 |
+| FTNT | $202.13 | 45,873,769 | Information Technology | large | unknown | 2026-12-27 |
+| GE | $360.17 | 61,284,783 | Industrials | large | unknown | 2026-12-27 |
+| GEV | $814.54 | 105,057,559 | Industrials | large | unknown | 2026-12-27 |
+| GILD | $163.39 | 45,631,368 | Health Care | large | unknown | 2026-12-27 |
+| GLW | $107.18 | 30,065,195 | Information Technology | large | unknown | 2026-12-27 |
+| GM | $91.67 | 31,902,146 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| GOOG | $289.14 | 162,075,561 | Communication Services | large | unknown | 2026-12-27 |
+| GOOGL | $293.04 | 289,855,872 | Communication Services | large | unknown | 2026-12-27 |
+| GS | $819.02 | 73,122,448 | Financials | large | unknown | 2026-12-27 |
+| HBAN | $13.58 | 26,722,966 | Financials | large | unknown | 2026-12-27 |
+| HCA | $515.55 | 29,823,156 | Health Care | large | unknown | 2026-12-27 |
+| HD | $332.29 | 48,796,399 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| HLT | $357.47 | 34,914,157 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| HON | $234.35 | 26,566,829 | Industrials | large | unknown | 2026-12-27 |
+| HONA | $174.04 | 21,893,875 | Unknown | large | unknown | 2026-12-27 |
+| HOOD | $76.62 | 45,512,361 | Unknown | large | unknown | 2026-12-27 |
+| HPE | $50.95 | 31,906,924 | Information Technology | large | unknown | 2026-12-27 |
+| HPQ | $32.95 | 24,327,548 | Information Technology | large | unknown | 2026-12-27 |
+| HSY | $174.75 | 22,168,481 | Consumer Staples | large | unknown | 2026-12-27 |
+| HUM | $435.46 | 27,667,020 | Health Care | large | unknown | 2026-12-27 |
+| HWM | $249.77 | 24,720,332 | Industrials | large | unknown | 2026-12-27 |
+| IBM | $284.54 | 67,282,849 | Information Technology | large | unknown | 2026-12-27 |
+| ICE | $181.78 | 37,027,584 | Financials | large | unknown | 2026-12-27 |
+| INTC | $57.08 | 165,361,211 | Information Technology | large | unknown | 2026-12-27 |
+| INTU | $284.59 | 46,730,292 | Information Technology | large | unknown | 2026-12-27 |
+| ISRG | $438.41 | 39,662,305 | Health Care | large | unknown | 2026-12-27 |
+| JBL | $300.92 | 22,741,774 | Unknown | large | unknown | 2026-12-27 |
+| JCI | $142.41 | 29,738,020 | Industrials | large | unknown | 2026-12-27 |
+| JNJ | $257.65 | 69,082,005 | Health Care | large | unknown | 2026-12-27 |
+| JPM | $311.52 | 83,223,038 | Financials | large | unknown | 2026-12-27 |
+| KDP | $33.43 | 34,724,615 | Consumer Staples | large | unknown | 2026-12-27 |
+| KHC | $24.58 | 21,938,287 | Consumer Staples | large | unknown | 2026-12-27 |
+| KLAC | $138.62 | 60,926,227 | Information Technology | large | unknown | 2026-12-27 |
+| KMB | $103.36 | 33,283,983 | Consumer Staples | large | unknown | 2026-12-27 |
+| KMI | $34.07 | 25,281,647 | Energy | large | unknown | 2026-12-27 |
+| KO | $94.14 | 84,487,785 | Consumer Staples | large | unknown | 2026-12-27 |
+| LII | $356.25 | 21,853,825 | Unknown | large | unknown | 2026-12-27 |
+| LIN | $508.48 | 42,904,413 | Materials | large | unknown | 2026-12-27 |
+| LITE | $632.00 | 72,656,711 | Unknown | large | unknown | 2026-12-27 |
+| LLY | $1349.45 | 143,243,187 | Health Care | large | unknown | 2026-12-27 |
+| LMT | $624.62 | 22,275,948 | Industrials | large | unknown | 2026-12-27 |
+| LNG | $314.66 | 53,576,299 | Unknown | large | unknown | 2026-12-27 |
+| LOW | $219.38 | 28,633,021 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| LRCX | $179.16 | 75,873,528 | Information Technology | large | unknown | 2026-12-27 |
+| LSCC | $185.15 | 51,067,969 | Unknown | mid | unknown | 2026-12-27 |
+| LYV | $197.57 | 26,479,271 | Communication Services | large | unknown | 2026-12-27 |
+| MA | $684.94 | 90,751,065 | Financials | large | unknown | 2026-12-27 |
+| MAR | $403.30 | 32,299,123 | Unknown | large | unknown | 2026-12-27 |
+| MCD | $287.14 | 41,825,530 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| MCHP | $67.33 | 35,369,874 | Information Technology | large | unknown | 2026-12-27 |
+| MCK | $1093.34 | 34,565,311 | Health Care | large | unknown | 2026-12-27 |
+| MDLZ | $63.91 | 33,780,938 | Consumer Staples | large | unknown | 2026-12-27 |
+| MDT | $94.27 | 46,124,080 | Health Care | large | unknown | 2026-12-27 |
+| META | $737.59 | 356,983,709 | Communication Services | large | unknown | 2026-12-27 |
+| MLM | $566.00 | 32,597,894 | Materials | large | unknown | 2026-12-27 |
+| MMM | $186.83 | 22,733,504 | Industrials | large | unknown | 2026-12-27 |
+| MNST | $44.54 | 25,131,699 | Consumer Staples | large | unknown | 2026-12-27 |
+| MO | $77.46 | 25,373,109 | Consumer Staples | large | unknown | 2026-12-27 |
+| MP | $41.59 | 20,604,752 | Unknown | mid | unknown | 2026-12-27 |
+| MPC | $366.05 | 38,680,441 | Energy | large | unknown | 2026-12-27 |
+| MPWR | $1435.23 | 37,783,609 | Information Technology | large | unknown | 2026-12-27 |
+| MRK | $138.86 | 51,387,979 | Health Care | large | unknown | 2026-12-27 |
+| MRNA | $251.02 | 70,838,664 | Health Care | large | unknown | 2026-12-27 |
+| MRSH | $214.22 | 25,045,305 | Unknown | large | unknown | 2026-12-27 |
+| MRVL | $160.77 | 116,994,490 | Unknown | large | unknown | 2026-12-27 |
+| MS | $168.77 | 60,425,098 | Financials | large | unknown | 2026-12-27 |
+| MSFT | $466.79 | 368,341,058 | Information Technology | large | unknown | 2026-12-27 |
+| MSI | $568.50 | 32,741,530 | Information Technology | large | unknown | 2026-12-27 |
+| MU | $760.75 | 507,169,259 | Information Technology | large | unknown | 2026-12-27 |
+| NEE | $83.95 | 48,707,404 | Utilities | large | unknown | 2026-12-27 |
+| NEM | $108.62 | 24,288,901 | Materials | large | unknown | 2026-12-27 |
+| NFLX | $65.60 | 129,692,809 | Communication Services | large | unknown | 2026-12-27 |
+| NKE | $33.28 | 43,372,490 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| NOC | $582.08 | 20,599,756 | Industrials | large | unknown | 2026-12-27 |
+| NOW | $80.21 | 63,423,461 | Information Technology | large | unknown | 2026-12-27 |
+| NVDA | $141.85 | 773,374,696 | Information Technology | large | unknown | 2026-12-27 |
+| NVT | $121.61 | 20,113,252 | Industrials | mid | unknown | 2026-12-27 |
+| NXPI | $267.57 | 48,723,985 | Unknown | large | unknown | 2026-12-27 |
+| OKTA | $230.45 | 42,904,175 | Information Technology | large | unknown | 2026-12-27 |
+| ON | $69.04 | 27,177,234 | Information Technology | large | unknown | 2026-12-27 |
+| ORCL | $119.98 | 111,379,925 | Information Technology | large | unknown | 2026-12-27 |
+| ORLY | $89.69 | 28,083,831 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| OXY | $52.55 | 22,897,944 | Energy | large | unknown | 2026-12-27 |
+| PANW | $500.86 | 135,923,165 | Unknown | large | unknown | 2026-12-27 |
+| PCG | $15.00 | 23,905,690 | Utilities | large | unknown | 2026-12-27 |
+| PEP | $141.90 | 44,591,320 | Consumer Staples | large | unknown | 2026-12-27 |
+| PFE | $26.73 | 57,889,674 | Health Care | large | unknown | 2026-12-27 |
+| PG | $176.37 | 61,944,091 | Consumer Staples | large | unknown | 2026-12-27 |
+| PGR | $230.32 | 30,500,537 | Financials | large | unknown | 2026-12-27 |
+| PH | $954.71 | 26,423,084 | Industrials | large | unknown | 2026-12-27 |
+| PLTR | $208.21 | 91,185,718 | Unknown | large | unknown | 2026-12-27 |
+| PM | $184.37 | 47,869,570 | Consumer Staples | large | unknown | 2026-12-27 |
+| PNC | $203.09 | 21,104,663 | Financials | large | unknown | 2026-12-27 |
+| PSX | $252.97 | 34,073,554 | Energy | large | unknown | 2026-12-27 |
+| PWR | $668.10 | 53,897,975 | Industrials | large | unknown | 2026-12-27 |
+| QCOM | $165.00 | 52,835,054 | Information Technology | large | unknown | 2026-12-27 |
+| RCL | $309.18 | 31,562,635 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| RDDT | $115.39 | 20,637,762 | Unknown | large | unknown | 2026-12-27 |
+| REGN | $1049.62 | 36,011,997 | Health Care | large | unknown | 2026-12-27 |
+| RKT | $15.64 | 42,398,643 | Unknown | large | unknown | 2026-12-27 |
+| ROIV | $43.60 | 20,149,716 | Unknown | large | unknown | 2026-12-27 |
+| ROK | $404.02 | 21,744,117 | Industrials | large | unknown | 2026-12-27 |
+| ROST | $193.79 | 34,198,558 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| RTX | $211.38 | 28,875,347 | Industrials | large | unknown | 2026-12-27 |
+| SBUX | $106.66 | 37,060,125 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| SCHW | $95.61 | 44,320,138 | Financials | large | unknown | 2026-12-27 |
+| SHW | $346.49 | 23,385,121 | Materials | large | unknown | 2026-12-27 |
+| SLB | $47.03 | 35,377,152 | Energy | large | unknown | 2026-12-27 |
+| SMCI | $27.68 | 34,578,401 | Information Technology | large | unknown | 2026-12-27 |
+| SN | $245.72 | 29,218,318 | Unknown | large | unknown | 2026-12-27 |
+| SNDK | $87.44 | 205,108,718 | Unknown | large | unknown | 2026-12-27 |
+| SNPS | $425.39 | 51,884,643 | Information Technology | large | unknown | 2026-12-27 |
+| SO | $94.36 | 23,141,494 | Utilities | large | unknown | 2026-12-27 |
+| SPGI | $470.17 | 34,202,241 | Financials | large | unknown | 2026-12-27 |
+| SRE | $79.32 | 22,353,539 | Utilities | large | unknown | 2026-12-27 |
+| STX | $601.81 | 91,247,560 | Information Technology | large | unknown | 2026-12-27 |
+| SYK | $299.08 | 38,677,749 | Health Care | large | unknown | 2026-12-27 |
+| T | $24.45 | 48,914,490 | Communication Services | large | unknown | 2026-12-27 |
+| TDG | $1298.44 | 26,632,512 | Industrials | large | unknown | 2026-12-27 |
+| TEL | $220.32 | 21,090,236 | Information Technology | large | unknown | 2026-12-27 |
+| TER | $220.40 | 27,708,791 | Information Technology | large | unknown | 2026-12-27 |
+| TFC | $42.85 | 23,381,585 | Financials | large | unknown | 2026-12-27 |
+| TGT | $158.00 | 27,929,733 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| TJX | $139.48 | 53,694,626 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| TLN | $439.69 | 20,734,398 | Unknown | mid | unknown | 2026-12-27 |
+| TMO | $727.71 | 58,764,403 | Health Care | large | unknown | 2026-12-27 |
+| TMUS | $172.84 | 32,149,075 | Communication Services | large | unknown | 2026-12-27 |
+| TRGP | $316.46 | 24,113,379 | Unknown | large | unknown | 2026-12-27 |
+| TRV | $385.67 | 22,051,464 | Financials | large | unknown | 2026-12-27 |
+| TSCO | $36.55 | 21,593,376 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| TSLA | $393.40 | 311,384,934 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| TT | $397.37 | 34,985,814 | Industrials | large | unknown | 2026-12-27 |
+| TTWO | $211.31 | 33,820,231 | Communication Services | large | unknown | 2026-12-27 |
+| TWLO | $176.15 | 20,487,609 | Unknown | large | unknown | 2026-12-27 |
+| TXN | $293.62 | 65,186,881 | Information Technology | large | unknown | 2026-12-27 |
+| UBER | $61.68 | 66,076,414 | Unknown | large | unknown | 2026-12-27 |
+| ULTA | $612.39 | 27,719,197 | Consumer Discretionary | large | unknown | 2026-12-27 |
+| UNH | $350.42 | 87,605,243 | Health Care | large | unknown | 2026-12-27 |
+| UNP | $290.04 | 47,218,677 | Industrials | large | unknown | 2026-12-27 |
+| UPS | $115.10 | 28,701,929 | Industrials | large | unknown | 2026-12-27 |
+| URI | $1139.54 | 38,293,058 | Industrials | large | unknown | 2026-12-27 |
+| USB | $53.56 | 29,580,267 | Financials | large | unknown | 2026-12-27 |
+| V | $447.39 | 116,950,348 | Financials | large | unknown | 2026-12-27 |
+| VEEV | $274.50 | 20,820,834 | Unknown | large | unknown | 2026-12-27 |
+| VLO | $365.60 | 37,365,230 | Energy | large | unknown | 2026-12-27 |
+| VMC | $286.23 | 20,249,059 | Materials | large | unknown | 2026-12-27 |
+| VRT | $185.59 | 43,041,824 | Unknown | large | unknown | 2026-12-27 |
+| VRTX | $525.50 | 32,391,898 | Health Care | large | unknown | 2026-12-27 |
+| VST | $148.86 | 28,075,423 | Utilities | large | unknown | 2026-12-27 |
+| VZ | $51.31 | 56,248,038 | Communication Services | large | unknown | 2026-12-27 |
+| WAT | $485.74 | 23,965,202 | Health Care | large | unknown | 2026-12-27 |
+| WDC | $359.98 | 75,508,306 | Information Technology | large | unknown | 2026-12-27 |
+| WELL | $266.57 | 35,935,151 | Real Estate | large | unknown | 2026-12-27 |
+| WFC | $79.86 | 49,360,396 | Financials | large | unknown | 2026-12-27 |
+| WM | $241.43 | 22,318,814 | Industrials | large | unknown | 2026-12-27 |
+| WMB | $74.87 | 27,837,476 | Energy | large | unknown | 2026-12-27 |
+| WMT | $124.69 | 102,406,865 | Consumer Staples | large | unknown | 2026-12-27 |
+| XEL | $80.22 | 67,965,167 | Utilities | large | unknown | 2026-12-27 |
+| XOM | $160.16 | 76,306,316 | Energy | large | unknown | 2026-12-27 |

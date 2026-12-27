@@ -1,12 +1,12 @@
 ---
-computed_on: 2026-12-20
-expires_on: 2026-12-27
+computed_on: 2026-12-27
+expires_on: 2027-01-03
 posture: ELEVATED_BAR
-spy_close: 727.39
-spy_200ma: 731.55
-spy_above_200ma: false
-realized_health_60d_pct: -1.754
-health_sample_n: 368
+spy_close: 740.23
+spy_200ma: 732.85
+spy_above_200ma: true
+realized_health_60d_pct: -1.855
+health_sample_n: 387
 health_threshold_pct: 0.0
 health_ok: false
 window_days: 60
@@ -36,11 +36,11 @@ When **ELEVATED_BAR**, `pre_market` raises the EPS-surprise threshold to >20% fo
 | Field | Value |
 |-------|-------|
 | Posture | **ELEVATED_BAR** |
-| Realized health (trailing 60d) | -1.754% |
-| Health sample size | 368 |
+| Realized health (trailing 60d) | -1.855% |
+| Health sample size | 387 |
 | Health OK (>= 0.0%) | false |
-| SPY close | 727.39 |
-| SPY 200MA | 731.55 |
-| SPY > 200MA (info; enforced via strategy.md) | false |
+| SPY close | 740.23 |
+| SPY 200MA | 732.85 |
+| SPY > 200MA (info; enforced via strategy.md) | true |
 
 Validated in `backtest_report_PEAD_HEALTH_200MA_COMBO.md`: combining realized health with the SPY-200MA regime gave the best risk-adjusted result (PF 1.60 → 1.99) and the strongest regime discrimination (+57 pts). Threshold is 0 (untuned). Known limitation: realized health lags at regime TURNS, so the posture can stay ELEVATED_BAR a little into a fresh recovery.
