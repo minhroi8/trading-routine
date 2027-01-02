@@ -2523,3 +2523,118 @@ Single change, −1.0% vs the live 0.0%; no other variant was tried. Enhanced tr
 | — | W1, S3-V1, S3-V2 | | ⚪ | No action |
 
 *Recommendations only. This routine did not edit `memory/strategy.md`, any live routine file, any script, or any scheduled task.*
+
+## 2027-01-02 — Weekly Strategy Review
+
+*Source: `memory/lessons.md` through the week of 2026-12-28 (one new entry since the 2026-12-26 review). `memory/strategy.md` read fresh and unchanged (`DRY_RUN: false`). Read-only reconciliation: Alpaca `/v2/positions` = [] vs `portfolio.md` FLAT (0 live rows) → PASS. Equity $94,946.98, 100% cash, account ACTIVE.*
+
+### What's new this cycle
+- **M7 (hold idle cash in SPY) was finally backtested, after 13 weeks on the list: not endorsed.** It raised total return in all three periods, but only by adding market exposure. Drawdown got deeper in all three, and the combined book still lost to plain SPY in two of three. Details below.
+- **⚠️ The more important result is the baseline.** The live rules run as a real portfolio (20% size, all caps, T-bill interest) returned **−7.7% in 2026 vs SPY +6.6%**, and +4.0% over 2022–2024 vs SPY +28.5%. 2025 was the exception at +16.3%, level with SPY's +17.0% at less than half the drawdown.
+- **Correction: earlier reviews missed finished research sitting on unmerged branches.** Since October this log has said M7 "needs a purpose-built script". A validated portfolio engine has been on `claude/pead-portfolio-sim` since 2026-10-15. Other relevant branches:
+
+  | Branch | Finding | Affects |
+  |---|---|---|
+  | `claude/pead-portfolio-sim` | At 20% size the 8-slot cap never binds; the cash floor and sector cap do. The volume/RS/52-week-high filters did not beat "EPS ≥15% only" in both periods | M2, M7 |
+  | `claude/project-thread-bpcb4z` | EPS ≥15% beats matched random stocks (+0.77 pp per trade 2022–2024, +1.08 pp 2025). The full live filter set is not statistically separable from random in 2025 or 2026 | Entry rules |
+  | `claude/elevated-bar-backtest-5dnfgc` | A separate S1 test on 2026-07-08: threshold nearly inert, none recommended | S1 (count was one short) |
+  | `claude/hard-stop-outcome-audit-1257xb` | Early exit for never-worked positions: 0 of 9 variants improved out-of-sample | S2 |
+
+- **⚠️ The BULL flip has already reversed.** The week's lessons entry asks whether the BULL regime will widen the funnel. SPY closed Dec-31 at $723.4, below its 200MA on both price series ($734.3 adjusted, $738.3 raw). The `strategy.md` gate therefore reads **BEAR** for Monday's pre_market, and Sunday's refresh should agree. The Dec-31 plan logged BULL from the cached Dec-27 reading and called the live one "borderline noise", although the Dec-30 close was already below both averages. No decision changed, because ELEVATED_BAR applies the same >20% bar and cap of 2.
+- **ELEVATED_BAR should stay on.** Realized health recomputes to about −1.8% as of Jan-1 (n=387). Check: the same calculation gives −1.864% for Dec-27 vs −1.855% live.
+- **🚨 N1 still NOT fixed (fifth review since diagnosis, ninth week with no `market_open` commit).** The task is still `50 13 * * 1-5`, `updated_at` 2026-10-15. **Next fire is Mon Jan-4 13:50Z = 08:50 ET, which will skip.** No live plan was lost this week (all plans were empty).
+- **Correction to the lessons entry's suggested fix.** It proposes ~14:35 UTC (09:35 ET). That is too early: `market_open.md` Gate 6 needs the completed 09:30–09:45 range and is written for 09:50 ET. Any fixed UTC time also breaks again when DST starts on 2027-03-14. Use `CRON_TZ=America/New_York`.
+- **Midday left no commit on Thu Dec-31** (the other three sessions did). Cause not checked; no effect on a flat book. Tracked under N3.
+- **M5 still NOT applied.** Dec-27 rebuild: 262 passed, 1,267 rejected (large 252, mid 10, **small 0**).
+- Week of 2026-12-28: portfolio 0.00% vs SPY −2.30% (+2.3 pts). Nine-week cash-vs-SPY net is about **+2.3 to +9.1 pts in favour of cash**.
+
+### Anti-overfitting counters (Gate 3)
+
+| Proposal | Times backtested | Status |
+|----------|-----------------:|--------|
+| M7 — idle cash in SPY | **1** (2027-01-02) **NOT ENDORSED** | Do not re-test on data through 2026-12-31, including other sleeve sizes or ETFs |
+| S1 — ELEVATED_BAR threshold −1.0% | **3** (2026-06-30, 2026-07-08 on a branch, 2026-12-26 NOT SUPPORTED) | **EXHAUSTED — needs new data or manual review** |
+| S2 — never-worked positions, as an exit rule | **1** (2026-07-08, 9 variants on a branch) REJECTED | The monitoring-only flag was never a return claim |
+| S3-V1 — ATR stop tighter/capped | 1 (2026-06-25) REJECTED | Not re-tested |
+| S3-V2 — ATR stop wider/uncapped | 2 (2026-07-04, 2026-07-08) | **EXHAUSTED — needs new data or manual review** |
+| All others | 0 | Procedural, configuration, or missing intraday tooling (S8) |
+
+### ✅ Already implemented
+Same-day weekly-slot cap, macro deferral rule, partial profit-lock at +10%, 20% position cap in strategy.md, SPY 200MA regime gate, opening-range entry filter, S4 EDGAR shelf scan, S5 BIS scan, S7b PEAD-stall alert, immediate stop after fill, ELEVATED_BAR selection filter.
+
+### 🔴 STRONG
+
+#### M7 — Hold idle cash in SPY (BACKTESTED this cycle: ❌ NOT ENDORSED)
+
+One variant, fixed before running: all cash above the 10% floor sits in SPY and is sold to fund entries. The baseline holds the same cash in T-bills. Everything else is identical: live entry bar, 20% size, 30% sector cap, weekly caps, ELEVATED_BAR rebuilt from past data, 5 bp per side.
+
+| Period | Baseline: total / Sharpe / max DD | With SPY sleeve: total / Sharpe / max DD | SPY: total / Sharpe / max DD |
+|---|---|---|---|
+| 2022–2024 (in-sample) | +4.0% / 0.15 / −17.3% | +11.7% / 0.28 / −20.2% | +28.5% / 0.59 / −24.5% |
+| 2025 (OOS) | +16.3% / 1.64 / −8.2% | +23.2% / 1.24 / −19.6% | +17.0% / 0.92 / −18.8% |
+| 2026 full year (OOS) | −7.7% / −0.61 / −17.7% | −6.4% / −0.38 / −19.4% | +6.6% / 0.40 / −11.6% |
+| *of which Jun-5 → Dec-31, started flat* | −10.3% / −1.78 / −10.3% | −12.8% / −1.60 / −15.9% | −3.1% / −0.31 / −11.6% |
+
+Trade-level results, essentially the same for both arms:
+
+| Period | Trades | Win rate | Avg return | Profit factor |
+|---|---:|---:|---:|---:|
+| 2022–2024 | 69 | 44.9% | −0.37% | 0.89 |
+| 2025 | 22 | 50.0% | +1.60% | 1.59 |
+| 2026 | 30 | 26.7% | −2.12% | 0.60 |
+
+- **Verdict.** Out-of-sample total return is higher in both years (+6.9 and +1.3 pts), but this is market exposure, not a better strategy. Beta rises from 0.15 to 0.87 in 2025 and from 0.31 to 0.75 in 2026. The 2025 Sharpe falls and its drawdown more than doubles. Fully invested, the book still trails SPY by 13 pts in 2026 and 17 pts over 2022–2024. It fails the beat-the-benchmark bar, so **no `strategy.md` wording is endorsed.**
+- **It would also need a rule change.** A sleeve of up to 90% in SPY breaches the 20% position cap.
+- **What this says about cash drag.** Idle cash is not the main problem. In 2022–2024 and 2026 the stock picks trailed the index, so the open question is whether the entry rules work, not where to park the cash.
+- **Method.** Engine and 2022–2025 candidates from `claude/pead-portfolio-sim`, with the sleeve added. The sleeve earns the overnight leg before entries and the intraday leg on what is left after them. 2026 was refetched from yfinance (S&P 500; 2,072 EPS beats entered Sep-15 2025 to Dec-24 2026). The script was not committed.
+- **Checks.** With a zero sleeve return the engine reproduces the original exactly. With no trades, the sleeve alone returns +6.4% in 2026 vs SPY +6.6%. Using October's candidate list with the overlay off, Jan-1 → Jun-4 2026 gives +14.0% vs +14.3% published.
+- **Limits.**
+  - Results at 20% size are fragile. Refetched earnings data swapped 3 of 30 names for Jan–Jun 2026 and moved that slice from +14.0% to +8.7%.
+  - There are only 22 to 30 trades per out-of-sample year.
+  - Today's S&P 500 membership is applied to the past, and 8 tickers have no price history.
+  - The bear-regime gate, sector-specific 20% EPS bars, guidance and news checks, and the opening-range filter are not modelled.
+  - 2025 has been used in over a dozen tests and is no longer a clean holdout.
+- **Side observation, not a proposal.** With ELEVATED_BAR switched off, the 2026 baseline loses 3.0% instead of 7.7%. October's simulation found the overlay cost return in 2025 but helped in 2022–2024 at this size. The evidence is mixed.
+
+#### Other STRONG items (not backtestable: configuration, procedure, or missing tooling)
+- **N1 — Scheduler DST/UTC cron drift. NOT APPLIED. Flagged 12 weeks.** Human applies this; this routine changed no scheduled task. **Recommend (unchanged):** market_open `CRON_TZ=America/New_York 50 9 * * 1-5`, midday `CRON_TZ=America/New_York 0 12 * * 1-5`, market_close `CRON_TZ=America/New_York 45 15 * * 1-5` (or after 16:00 for official closes), pre_market `CRON_TZ=America/New_York 0 8 * * 1-5`, weekly_review `CRON_TZ=America/New_York 30 16 * * 5`, strategy_review `CRON_TZ=America/New_York 0 10 * * 6`, portfolio_advisor `CRON_TZ=America/New_York 0 7 * * 2,3,4`. Pair it with a loud alert when `plan.md` has live rows and market_open leaves no commit. **Suggested order given the 2026 results:** set `DRY_RUN: true` first (human edit), then fix the schedule. That restores and tests execution without restarting entries on a signal that is currently losing.
+- **M5 — Universe liquidity filter on the IEX feed. NOT APPLIED.** `feed=iex` → `feed=sip` in `scripts/universe_refresh_run.py:222` and `scripts/universe_refresh.py:167`, window ending at the prior close, `MIN_ADV_20D` unchanged. Next refresh: Sun Jan-3 22:00Z.
+- **S9 — Sizing text 11% vs 20% (24+ weeks).** `pre_market.md:99`, `market_open.md:19`, `weekly_review.md:32`.
+- **N3 — Silent no-commit runs.** Dec-16 pre_market and now Dec-31 midday. Require a commit or Discord post on every exit branch.
+- **M6 — `portfolio.md` rotation (622KB, +~20KB this week).** Human sign-off; backfill the VRT `commit_sha <pending>`.
+- **K1/W2 — `pending_review` backlog (33 lines).** Unchanged.
+- **S8 — Execution micro-gates, including staggered entry.** Needs intraday tooling. No wording is endorsed.
+- **S7** Harden `compute_pead_health.py` (overlay fresh, expires 2027-01-03).
+- **S2 — `CHRONIC_WATCH` monitoring flag.** Keep as information only. Do not turn it into an exit rule: that version was tested and rejected.
+
+### 🟡 MODERATE (not backtested)
+- **M8 — Use one price series for the 200MA regime gate (2 weeks).** The two series disagreed again at the Dec-29 close ($736.3: adjusted MA $733.7 BULL, raw MA $737.8 BEAR). Related: pre_market should act on the live reading `strategy.md` requires, not the cached weekly one. It would be promoted if it changes an actual entry decision.
+- **R1 (NEW) — Put the October and July research reports on `main`.** They are invisible to every routine from their branches, which is how M7 stalled. They need copying rather than merging, since the two October PEAD branches share no history with `main` in this clone.
+- **M9** Midday as execution fallback: not recommended; fixing N1 removes the need · **N2** High-ATR sizing cap (2 weeks; not re-flagged) · **M1** Orphan stop queue · **M3** GTC stop behavior · **M4** Sizing-correction process (folds into S9).
+
+### ⚪ WEAK / EXHAUSTED
+- **M2** Max concurrent 8→10: moved here. At 20% size the slot cap rejected 0 candidates in any year tested; the 10% cash floor stops entries at about 4 to 5 positions.
+- **M7** moves here from next cycle unless new evidence appears.
+- **S1** threshold −1.0%: **EXHAUSTED**.
+- **S3-V1** ATR stop tighter/capped: REJECTED. **S3-V2** wider/uncapped: **EXHAUSTED**.
+- **W1** Trailing-stop pre-alert at +8%: superseded.
+
+### Ranked summary
+
+| Rank | ID | Proposal | Tier | Recommended action |
+|-----:|----|----------|------|--------------------|
+| 1 | N1 | UTC cron drift: market_open skips every day. **Still unfixed** | 🔴 STRONG | Set `DRY_RUN: true`, then re-schedule with `CRON_TZ=America/New_York` |
+| 2 | M5 | Universe ADV filter on IEX | 🔴 STRONG | `iex` → `sip` |
+| 3 | S9 | 11%→20% in 3 routine files | 🔴 STRONG | Human edit |
+| 4 | N3 | Silent no-commit runs | 🔴 STRONG | Harden exits |
+| 5 | M6 | portfolio.md archive (622KB) | 🔴 STRONG | Human sign-off |
+| 6 | K1 | pending_review backlog | 🔴 STRONG | Triage |
+| 7 | S8 | Micro-gates / staggered entry | 🔴 STRONG | After N1 |
+| 8 | S7 | Harden compute_pead_health.py | 🔴 STRONG | Commit retry/alert |
+| 9 | S2 | CHRONIC_WATCH, information only | 🔴 STRONG | Optional |
+| 10 | M7 | Idle cash in SPY | 🔴 → ⚪ **NOT ENDORSED** | **Do not apply** |
+| 11–12 | M8, R1 | 200MA series; research onto `main` | 🟡 | M8 wait; R1 human decision |
+| 13–17 | M9, N2, M1, M3, M4 | | 🟡 | Unchanged |
+| — | M2, S1, S3-V1, S3-V2, W1 | | ⚪ | No action |
+
+*Recommendations only. This routine did not edit `memory/strategy.md`, any live routine file, any script, or any scheduled task.*
